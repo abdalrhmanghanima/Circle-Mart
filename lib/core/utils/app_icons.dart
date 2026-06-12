@@ -25,4 +25,10 @@ class AppIcons{
   static const String rate = "assets/icons/rate.svg";
   static const String deleteUser = "assets/icons/delete_user.svg";
   static const String power = "assets/icons/power.svg";
+  static const String cancel = "assets/icons/cancel.svg";
+  static const String person = "assets/icons/person.svg";
+  static const String mail = "assets/icons/mail.svg";
+  static const String save = "assets/icons/save.svg";
+  static const String message = "assets/icons/message.svg";
+  static const String rectangle = "assets/icons/rectangle.svg";
 }

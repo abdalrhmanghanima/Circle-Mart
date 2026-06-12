@@ -1,12 +1,28 @@
 import 'package:circle_mart_app/core/utils/app_colors.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/core/utils/app_images.dart';
+import 'package:circle_mart_app/presentation/settings/screens/about_us_screen.dart';
+import 'package:circle_mart_app/presentation/settings/screens/contact_screen.dart';
+import 'package:circle_mart_app/presentation/settings/screens/edit_profile_screen.dart';
 import 'package:circle_mart_app/presentation/settings/widgets/custom_row.dart';
+import 'package:circle_mart_app/presentation/settings/widgets/language_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class SettingsTab extends StatelessWidget {
+class SettingsTab extends StatefulWidget {
   const SettingsTab({super.key});
+
+  @override
+  State<SettingsTab> createState() => _SettingsTabState();
+}
+
+class _SettingsTabState extends State<SettingsTab> {
+  final TextEditingController languageController = TextEditingController();
+  @override
+  void dispose() {
+    languageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +30,7 @@ class SettingsTab extends StatelessWidget {
       backgroundColor: AppColors.primary,
       appBar: AppBar(
         backgroundColor: AppColors.primary,
+        automaticallyImplyLeading: false,
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -37,22 +54,38 @@ class SettingsTab extends StatelessWidget {
               height: 115,
               width: 115,
               decoration: BoxDecoration(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: Colors.transparent),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.red, width: 1),
               ),
               child: Stack(
+                clipBehavior: Clip.none,
                 children: [
-                  Center(
-                    child: Image.asset(AppImages.user, fit: BoxFit.contain),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(18),
+                    child: Image.asset(
+                      AppImages.user,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                   Positioned(
-                    bottom: 7,
-                    left: 4,
-                    child: SvgPicture.asset(
-                      AppIcons.edit,
-                      height: 30,
-                      width: 30,
+                    left: -14,
+                    bottom: -10,
+                    child: Container(
+                      height: 38,
+                      width: 38,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Center(
+                        child: SvgPicture.asset(
+                          AppIcons.edit,
+                          height: 35,
+                          width: 35,
+                        ),
+                      ),
                     ),
                   ),
                 ],
@@ -159,48 +192,70 @@ class SettingsTab extends StatelessWidget {
                       ),
                     ),
                     CustomRow(
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => EditProfileScreen(),
+                          ),
+                        );
+                      },
                       name: "تعديل  الحساب",
                       prefixIcon: AppIcons.editTransparent,
+                      suffixIcon: AppIcons.arrowLeft,
                     ),
                     CustomRow(
-                      onTap: () {},
+                      onTap: () async {
+                        final language = await showModalBottomSheet<String>(
+                          context: context,
+                          builder: (context) {
+                            return LanguageBottomSheet();
+                          },
+                        );
+                        // if(language!=null){
+                        //   languageController.text =language;
+                        // }
+                      },
                       name: "اللغة",
                       prefixIcon: AppIcons.language,
+                      suffixIcon: AppIcons.arrowLeft,
                     ),
                     CustomRow(
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ContactScreen(),
+                          ),
+                        );
+                      },
                       name: "تواصل معنا",
                       prefixIcon: AppIcons.contact,
+                      suffixIcon: AppIcons.arrowLeft,
                     ),
                     CustomRow(
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => AboutUsScreen(),
+                          ),
+                        );
+                      },
                       name: "عن التطبيق",
                       prefixIcon: AppIcons.info,
+                      suffixIcon: AppIcons.arrowLeft,
                     ),
                     CustomRow(
                       onTap: () {},
                       name: "تقييم التطبيق",
                       prefixIcon: AppIcons.rate,
+                      suffixIcon: AppIcons.arrowLeft,
                     ),
-                    SizedBox(height: 18),
-                    Directionality(
-                      textDirection: TextDirection.rtl,
-                      child: Row(
-                        children: [
-                          SvgPicture.asset(AppIcons.deleteUser),
-                          const SizedBox(width: 16),
-                          Text(
-                            'حذف الحساب',
-                            textAlign: TextAlign.right,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.red,
-                            ),
-                          ),
-                        ],
-                      ),
+                    CustomRow(
+                      onTap: () {},
+                      name: 'حذف الحساب',
+                      prefixIcon: AppIcons.deleteUser,
                     ),
                   ],
                 ),

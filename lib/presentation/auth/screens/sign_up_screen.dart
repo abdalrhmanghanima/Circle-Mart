@@ -1,8 +1,9 @@
 import 'package:circle_mart_app/core/utils/app_colors.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/auth/screens/sign_with_phone_screen.dart';
+import 'package:circle_mart_app/presentation/auth/widgets/city_bottom_sheet.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_button.dart';
-import 'package:circle_mart_app/presentation/auth/widgets/custom_text_field.dart';
+import 'package:circle_mart_app/presentation/auth/widgets/custom_name_form_field.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_text_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -27,18 +28,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
     });
   }
 
-  final List<String> cities = [
-    'القاهرة',
-    'الجيزة',
-    'الإسكندرية',
-    'المنصورة',
-    'طنطا',
-    'الزقازيق',
-    'أسيوط',
-    'الأقصر',
-    'أسوان',
-    'المنوفية',
-  ];
+  @override
+  void dispose() {
+    fNameController.dispose();
+    lNameController.dispose();
+    cityController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -110,7 +107,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: CustomTextField(
+                        child: CustomNameFormField(
                           controller: fNameController,
                           textAlign: TextAlign.center,
                           textInputType: TextInputType.name,
@@ -136,7 +133,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       const SizedBox(width: 12),
 
                       Expanded(
-                        child: CustomTextField(
+                        child: CustomNameFormField(
                           controller: lNameController,
                           textAlign: TextAlign.center,
                           textInputType: TextInputType.name,
@@ -184,23 +181,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       padding: const EdgeInsets.all(20),
                       child: SvgPicture.asset(AppIcons.arrowDown),
                     ),
-                    onTap: () {
-                      showModalBottomSheet(
+                    onTap: () async {
+                      final city = await showModalBottomSheet<String>(
                         context: context,
-                        builder: (_) => ListView(
-                          children: cities.map((city) {
-                            return ListTile(
-                              title: Text(city),
-                              onTap: () {
-                                setState(() {
-                                  cityController.text = city;
-                                });
-                                Navigator.pop(context);
-                              },
-                            );
-                          }).toList(),
-                        ),
+                        builder: (_) => const CityBottomSheet(),
                       );
+
+                      if (city != null) {
+                        cityController.text = city;
+                      }
                     },
                   ),
                   SizedBox(height: 32),

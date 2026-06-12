@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:circle_mart_app/core/utils/app_colors.dart';
 import 'package:circle_mart_app/core/utils/app_images.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_button.dart';
+import 'package:circle_mart_app/presentation/root.dart';
 import 'package:flutter/material.dart';
 import 'package:pinput/pinput.dart';
 
@@ -58,7 +59,7 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
       height: 600,
       width: double.infinity,
       decoration: const BoxDecoration(
-        color: Colors.white,
+        color: AppColors.primary,
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
       child: Padding(
@@ -149,7 +150,9 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
               ),
             ),
             SizedBox(height: 30),
-            CustomButton(text: "تأكيد", onPressed: () {}),
+            CustomButton(text: "تأكيد", onPressed: () {
+              Navigator.push(context, MaterialPageRoute(builder: (context) => Root(),));
+            }),
           ],
         ),
       ),

@@ -1,4 +1,4 @@
-import 'package:circle_mart_app/presentation/root.dart';
+import 'package:circle_mart_app/presentation/auth/screens/sign_up_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: Root(),
+      home: SignUpScreen(),
     );
   }
 }

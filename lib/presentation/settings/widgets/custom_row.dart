@@ -1,5 +1,4 @@
 import 'package:circle_mart_app/core/utils/app_colors.dart';
-import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -7,12 +6,14 @@ class CustomRow extends StatelessWidget {
   final VoidCallback onTap;
   final String name;
   final String prefixIcon;
+  final String? suffixIcon;
 
   const CustomRow({
     super.key,
     required this.onTap,
     required this.name,
     required this.prefixIcon,
+    this.suffixIcon,
   });
 
   @override
@@ -45,7 +46,9 @@ class CustomRow extends StatelessWidget {
 
               const SizedBox(width: 10),
 
-              SvgPicture.asset(AppIcons.arrowLeft),
+              suffixIcon != null
+                  ? SvgPicture.asset(suffixIcon!)
+                  : const SizedBox(),
             ],
           ),
         ),
