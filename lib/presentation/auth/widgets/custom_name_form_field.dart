@@ -35,7 +35,7 @@ class CustomNameFormField extends StatelessWidget {
           keyboardType: textInputType,
           cursorColor: Colors.black,
           cursorHeight: 28,
-          textDirection: TextDirection.rtl,
+          textDirection: Directionality.of(context),
           textAlign: textAlign,
           style: TextStyle(
             color: AppColors.black,

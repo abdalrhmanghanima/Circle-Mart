@@ -3,6 +3,7 @@ import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/core/utils/app_images.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_button.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_name_form_field.dart';
+import 'package:circle_mart_app/presentation/shared/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -28,33 +29,15 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primary,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        automaticallyImplyLeading: false,
-        actions: [
-          Text(
-            'تعديل الحساب',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: AppColors.black,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16, left: 14),
-            child: InkWell(
-              onTap: () {
-                Navigator.pop(context);
-              },
-              child: SvgPicture.asset(AppIcons.arrowRight),
-            ),
-          ),
-        ],
+      appBar: CustomAppBar(
+        iconPath: AppIcons.arrowRight,
+        onPressed: () => Navigator.pop(context),
+        title: 'تعديل الحساب',
       ),
       body: Padding(
-        padding: const EdgeInsets.only(
-          right: 16,
-          left: 16,
+        padding: const EdgeInsetsDirectional.only(
+          start: 16,
+          end: 16,
           top: 30,
           bottom: 30,
         ),
@@ -69,7 +52,10 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.red, width: 1),
+                    border: Border.all(
+                      color: AppColors.red,
+                      width: 1,
+                    ),
                   ),
                   child: Stack(
                     clipBehavior: Clip.none,
@@ -83,9 +69,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           fit: BoxFit.cover,
                         ),
                       ),
-                      Positioned(
+                      PositionedDirectional(
                         bottom: 5,
-                        right: 4,
+                        start: 4,
                         child: InkWell(
                           onTap: () {},
                           child: SvgPicture.asset(
@@ -99,57 +85,53 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   ),
                 ),
                 SizedBox(height: 32),
-                Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: CustomNameFormField(
-                          controller: lNameController,
-                          textAlign: TextAlign.center,
-                          textInputType: TextInputType.name,
-                          hintText: 'الاسم الاول',
-                          horizontal: 8,
-                          vertical: 20,
+                Row(
+                  textDirection: Directionality.of(context),
+                  children: [
+                    Expanded(
+                      child: CustomNameFormField(
+                        controller: fNameController,
+                        textAlign: TextAlign.center,
+                        textInputType: TextInputType.name,
+                        hintText: 'الاسم الاول',
+                        horizontal: 8,
+                        vertical: 20,
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return "الاسم الأول مطلوب";
+                          }
 
-                          validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
-                              return "الاسم الأول مطلوب";
-                            }
+                          if (value.trim().length < 2) {
+                            return "ادخل اسم أول صحيح";
+                          }
 
-                            if (value.trim().length < 2) {
-                              return "ادخل اسم أول صحيح";
-                            }
-
-                            return null;
-                          },
-                        ),
+                          return null;
+                        },
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: CustomNameFormField(
-                          controller: fNameController,
-                          textAlign: TextAlign.center,
-                          textInputType: TextInputType.name,
-                          hintText: 'الاسم الاخير',
-                          horizontal: 8,
-                          vertical: 20,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: CustomNameFormField(
+                        controller: lNameController,
+                        textAlign: TextAlign.center,
+                        textInputType: TextInputType.name,
+                        hintText: 'الاسم الاخير',
+                        horizontal: 8,
+                        vertical: 20,
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return "الاسم الأخير مطلوب";
+                          }
 
-                          validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
-                              return "الاسم الأخير مطلوب";
-                            }
+                          if (value.trim().length < 2) {
+                            return "ادخل اسم أخير صحيح";
+                          }
 
-                            if (value.trim().length < 2) {
-                              return "ادخل اسم أخير صحيح";
-                            }
-
-                            return null;
-                          },
-                        ),
+                          return null;
+                        },
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ],
             ),

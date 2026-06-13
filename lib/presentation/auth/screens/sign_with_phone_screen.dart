@@ -3,6 +3,7 @@ import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_button.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_text_form_field.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/otp_bottom_sheet.dart';
+import 'package:circle_mart_app/presentation/shared/custom_app_bar.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -23,62 +24,59 @@ class _SignWithPhoneScreenState extends State<SignWithPhoneScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primary,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        automaticallyImplyLeading: false,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16, left: 14),
-            child: InkWell(
-              onTap: () => Navigator.pop(context),
-              child: SvgPicture.asset(AppIcons.arrowRight),
-            ),
-          ),
-        ],
+      appBar: CustomAppBar(
+        iconPath: AppIcons.arrowRight,
+        onPressed: () => Navigator.pop(context),
       ),
       body: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 16),
+        padding: const EdgeInsetsDirectional.only(start: 16, end: 16),
         child: Form(
           key: formKey,
           child: SingleChildScrollView(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SvgPicture.asset(AppIcons.closedLogo, height: 45, width: 45),
+                Center(
+                  child: SvgPicture.asset(
+                    AppIcons.closedLogo,
+                    height: 45,
+                    width: 45,
+                  ),
+                ),
                 SizedBox(height: 22),
-                SvgPicture.asset(AppIcons.circleText, height: 50, width: 50),
+                Center(
+                  child: SvgPicture.asset(
+                    AppIcons.circleText,
+                    height: 50,
+                    width: 50,
+                  ),
+                ),
                 SizedBox(height: 8),
-                Text(
-                  "Your Pucket Supermarket",
-                  style: TextStyle(
-                    color: AppColors.black,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
+                Center(
+                  child: Text(
+                    "Your Pucket Supermarket",
+                    style: TextStyle(
+                      color: AppColors.black,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ),
                 SizedBox(height: 60),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    "اهلا بك ..!",
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.gray,
-                    ),
-                    textDirection: TextDirection.rtl,
+                Text(
+                  "اهلا بك ..!",
+                  style: TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.gray,
                   ),
                 ),
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Text(
-                    "سجل الدخول في التطبيق و اطلب الآن ..",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.gray,
-                    ),
-                    textDirection: TextDirection.rtl,
+                Text(
+                  "سجل الدخول في التطبيق و اطلب الآن ..",
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.gray,
                   ),
                 ),
                 SizedBox(height: 25),
@@ -107,9 +105,10 @@ class _SignWithPhoneScreenState extends State<SignWithPhoneScreen> {
                       color: AppColors.lightGray,
                     ),
                     child: Row(
+                      textDirection: Directionality.of(context),
                       children: [
-                        SvgPicture.asset(AppIcons.arrowDown),
-                        const Spacer(),
+                        Text(countryFlag, style: const TextStyle(fontSize: 30)),
+                        const SizedBox(width: 8),
                         Text(
                           countryName,
                           style: const TextStyle(
@@ -117,8 +116,8 @@ class _SignWithPhoneScreenState extends State<SignWithPhoneScreen> {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        Text(countryFlag, style: const TextStyle(fontSize: 30)),
+                        const Spacer(),
+                        SvgPicture.asset(AppIcons.arrowDown),
                       ],
                     ),
                   ),
@@ -128,12 +127,13 @@ class _SignWithPhoneScreenState extends State<SignWithPhoneScreen> {
                   controller: phoneController,
                   readOnly: false,
                   hintText: "رقم الجوال",
-                  suffixIcon: Padding(
-                    padding: const EdgeInsets.only(
-                      right: 15,
+                  textAlign: TextAlign.start,
+                  prefixIcon: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 15,
                       top: 10,
                       bottom: 10,
-                      left: 8,
+                      end: 8,
                     ),
                     child: SvgPicture.asset(AppIcons.phone),
                   ),
@@ -177,7 +177,7 @@ class _SignWithPhoneScreenState extends State<SignWithPhoneScreen> {
       bottomNavigationBar: SizedBox(
         height: 95,
         child: Align(
-          alignment: Alignment.bottomLeft,
+          alignment: AlignmentDirectional.bottomEnd,
           child: SvgPicture.asset(AppIcons.cutLogoGray),
         ),
       ),

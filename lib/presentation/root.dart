@@ -22,9 +22,7 @@ class _RootState extends State<Root> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
-          index: currentScreen,
-          children: screens),
+      body: IndexedStack(index: currentScreen, children: screens),
       bottomNavigationBar: Container(
         height: 90,
         decoration: BoxDecoration(
@@ -39,7 +37,7 @@ class _RootState extends State<Root> {
           ],
         ),
         child: Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: Directionality.of(context),
           child: BottomNavigationBar(
             elevation: 0,
             backgroundColor: AppColors.primary,
@@ -57,7 +55,8 @@ class _RootState extends State<Root> {
             items: [
               BottomNavigationBarItem(
                 icon: SizedBox(
-                  height: 26,width: 26,
+                  height: 26,
+                  width: 26,
                   child: SvgPicture.asset(
                     AppIcons.home,
                     colorFilter: ColorFilter.mode(
@@ -70,7 +69,8 @@ class _RootState extends State<Root> {
               ),
               BottomNavigationBarItem(
                 icon: SizedBox(
-                  height: 26,width: 26,
+                  height: 26,
+                  width: 26,
                   child: SvgPicture.asset(
                     AppIcons.categories,
                     colorFilter: ColorFilter.mode(
@@ -83,7 +83,8 @@ class _RootState extends State<Root> {
               ),
               BottomNavigationBarItem(
                 icon: SizedBox(
-                  height: 26,width: 26,
+                  height: 26,
+                  width: 26,
                   child: SvgPicture.asset(
                     AppIcons.map,
                     colorFilter: ColorFilter.mode(
@@ -96,7 +97,8 @@ class _RootState extends State<Root> {
               ),
               BottomNavigationBarItem(
                 icon: SizedBox(
-                  height: 26,width: 26,
+                  height: 26,
+                  width: 26,
                   child: SvgPicture.asset(
                     AppIcons.settings,
                     colorFilter: ColorFilter.mode(
@@ -115,10 +117,6 @@ class _RootState extends State<Root> {
   }
 }
 
-
-
-
-
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -129,7 +127,7 @@ class HomeScreen extends StatelessWidget {
       body: Center(
         child: Column(
           children: [
-            Text('Home Screen',style: TextStyle(color: Colors.black),),
+            Text('Home Screen', style: TextStyle(color: Colors.black)),
           ],
         ),
       ),
@@ -144,9 +142,7 @@ class CategoriesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       backgroundColor: Colors.blue,
-      body: Center(
-        child: Text('Categories Screen'),
-      ),
+      body: Center(child: Text('Categories Screen')),
     );
   }
 }
@@ -156,10 +152,6 @@ class MapScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text('Map Screen'),
-      ),
-    );
+    return const Scaffold(body: Center(child: Text('Map Screen')));
   }
 }

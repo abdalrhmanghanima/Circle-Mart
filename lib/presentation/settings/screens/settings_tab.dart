@@ -6,6 +6,7 @@ import 'package:circle_mart_app/presentation/settings/screens/contact_screen.dar
 import 'package:circle_mart_app/presentation/settings/screens/edit_profile_screen.dart';
 import 'package:circle_mart_app/presentation/settings/widgets/custom_row.dart';
 import 'package:circle_mart_app/presentation/settings/widgets/language_bottom_sheet.dart';
+import 'package:circle_mart_app/presentation/shared/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -28,25 +29,9 @@ class _SettingsTabState extends State<SettingsTab> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primary,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        automaticallyImplyLeading: false,
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: Text(
-              "المزيد",
-              style: TextStyle(
-                color: AppColors.black,
-                fontWeight: FontWeight.w600,
-                fontSize: 20,
-              ),
-            ),
-          ),
-        ],
-      ),
+      appBar: CustomAppBar(spacing: 15, title: "المزيد"),
       body: Padding(
-        padding: const EdgeInsets.only(right: 24, left: 24),
+        padding: const EdgeInsetsDirectional.only(start: 24, end: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
@@ -69,8 +54,8 @@ class _SettingsTabState extends State<SettingsTab> {
                       fit: BoxFit.cover,
                     ),
                   ),
-                  Positioned(
-                    left: -14,
+                  PositionedDirectional(
+                    end: -14,
                     bottom: -10,
                     child: Container(
                       height: 38,
@@ -109,18 +94,23 @@ class _SettingsTabState extends State<SettingsTab> {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Padding(
-                padding: const EdgeInsets.only(top: 8.0, left: 27, right: 27),
+                padding: const EdgeInsetsDirectional.only(
+                  top: 8,
+                  start: 27,
+                  end: 27,
+                ),
                 child: Row(
+                  textDirection: Directionality.of(context),
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.only(top: 14),
+                      padding: const EdgeInsets.only(top: 20),
                       child: Column(
                         children: [
-                          SvgPicture.asset(AppIcons.star),
+                          SvgPicture.asset(AppIcons.box),
                           SizedBox(height: 12),
                           Text(
-                            "النقاط",
+                            "طلباتي",
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -148,13 +138,13 @@ class _SettingsTabState extends State<SettingsTab> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top: 20),
+                      padding: const EdgeInsets.only(top: 14),
                       child: Column(
                         children: [
-                          SvgPicture.asset(AppIcons.box),
+                          SvgPicture.asset(AppIcons.star),
                           SizedBox(height: 12),
                           Text(
-                            "طلباتي",
+                            "النقاط",
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w600,
@@ -177,11 +167,15 @@ class _SettingsTabState extends State<SettingsTab> {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Padding(
-                padding: const EdgeInsets.only(right: 20, left: 20, top: 16),
+                padding: const EdgeInsetsDirectional.only(
+                  start: 20,
+                  end: 20,
+                  top: 16,
+                ),
                 child: Column(
                   children: [
                     Align(
-                      alignment: Alignment.topRight,
+                      alignment: AlignmentDirectional.topStart,
                       child: Text(
                         "الاعدادات",
                         style: TextStyle(
@@ -212,9 +206,6 @@ class _SettingsTabState extends State<SettingsTab> {
                             return LanguageBottomSheet();
                           },
                         );
-                        // if(language!=null){
-                        //   languageController.text =language;
-                        // }
                       },
                       name: "اللغة",
                       prefixIcon: AppIcons.language,
@@ -279,7 +270,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  textDirection: TextDirection.rtl,
+                  textDirection: Directionality.of(context),
                   children: [
                     SvgPicture.asset(AppIcons.power, width: 20, height: 20),
                     const SizedBox(width: 8),

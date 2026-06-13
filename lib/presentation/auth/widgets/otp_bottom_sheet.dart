@@ -63,10 +63,19 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
       child: Padding(
-        padding: const EdgeInsets.only(right: 24, left: 24, top: 40),
+        padding: const EdgeInsetsDirectional.only(
+          start: 24,
+          end: 24,
+          top: 40,
+        ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Image.asset(AppImages.otpImg, height: 180, fit: BoxFit.contain),
+            Image.asset(
+              AppImages.otpImg,
+              height: 180,
+              fit: BoxFit.contain,
+            ),
             SizedBox(height: 16),
             Text(
               "من فضلك ادخل رمز التحقق المرسل الي رقم الجوال \n${widget.phone}",
@@ -79,65 +88,78 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
             ),
             SizedBox(height: 16),
             Center(
-              child: Pinput(
-                length: 5,
-                controller: otpController,
-                keyboardType: TextInputType.number,
-                autofocus: true,
-
-                defaultPinTheme: PinTheme(
-                  width: 55,
-                  height: 70,
-                  textStyle: const TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.red,
-                  ),
-                  decoration: const BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: AppColors.lightGray, width: 2),
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Pinput(
+                  length: 5,
+                  controller: otpController,
+                  keyboardType: TextInputType.number,
+                  autofocus: true,
+                  defaultPinTheme: PinTheme(
+                    width: 55,
+                    height: 70,
+                    textStyle: const TextStyle(
+                      fontSize: 36,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.red,
+                    ),
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: AppColors.lightGray,
+                          width: 2,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-
-                focusedPinTheme: PinTheme(
-                  width: 55,
-                  height: 70,
-                  textStyle: const TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.red,
-                  ),
-                  decoration: const BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: AppColors.red, width: 2),
+                  focusedPinTheme: PinTheme(
+                    width: 55,
+                    height: 70,
+                    textStyle: const TextStyle(
+                      fontSize: 36,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.red,
+                    ),
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: AppColors.red,
+                          width: 2,
+                        ),
+                      ),
                     ),
                   ),
-                ),
-
-                submittedPinTheme: PinTheme(
-                  width: 55,
-                  height: 70,
-                  textStyle: const TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.red,
-                  ),
-                  decoration: const BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: AppColors.lightGray, width: 2),
+                  submittedPinTheme: PinTheme(
+                    width: 55,
+                    height: 70,
+                    textStyle: const TextStyle(
+                      fontSize: 36,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.red,
+                    ),
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: AppColors.lightGray,
+                          width: 2,
+                        ),
+                      ),
                     ),
                   ),
+                  separatorBuilder: (_) => const SizedBox(width: 10),
                 ),
-                separatorBuilder: (_) => const SizedBox(width: 10),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.only(right: 16, left: 16, top: 20),
+              padding: const EdgeInsetsDirectional.only(
+                start: 16,
+                end: 16,
+                top: 20,
+              ),
               child: Row(
+                textDirection: Directionality.of(context),
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(formatTime(seconds)),
                   Text(
                     "اعادة ارسال الرمز",
                     style: TextStyle(
@@ -146,13 +168,22 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
+                  Text(formatTime(seconds)),
                 ],
               ),
             ),
             SizedBox(height: 30),
-            CustomButton(text: "تأكيد", onPressed: () {
-              Navigator.push(context, MaterialPageRoute(builder: (context) => Root(),));
-            }),
+            CustomButton(
+              text: "تأكيد",
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => Root(),
+                  ),
+                );
+              },
+            ),
           ],
         ),
       ),

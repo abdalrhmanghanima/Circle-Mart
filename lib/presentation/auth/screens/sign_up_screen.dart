@@ -5,6 +5,7 @@ import 'package:circle_mart_app/presentation/auth/widgets/city_bottom_sheet.dart
 import 'package:circle_mart_app/presentation/auth/widgets/custom_button.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_name_form_field.dart';
 import 'package:circle_mart_app/presentation/auth/widgets/custom_text_form_field.dart';
+import 'package:circle_mart_app/presentation/shared/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -40,30 +41,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.primary,
-      appBar: AppBar(
-        backgroundColor: AppColors.primary,
-        automaticallyImplyLeading: false,
-        actions: [
-          Text(
-            'انشاء حساب',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
-              color: AppColors.black,
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(right: 16, left: 14),
-            child: SvgPicture.asset(AppIcons.arrowRight),
-          ),
-        ],
-      ),
+      appBar: CustomAppBar(title: "انشاء حساب", iconPath: AppIcons.arrowRight),
       body: SingleChildScrollView(
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.only(
-              right: 16,
-              left: 16,
+            padding: const EdgeInsetsDirectional.only(
+              start: 16,
+              end: 16,
               top: 20,
               bottom: 30,
             ),
@@ -88,9 +72,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             height: 50,
                           ),
                         ),
-                        Positioned(
+                        PositionedDirectional(
                           bottom: 3,
-                          right: 5,
+                          start: 5,
                           child: InkWell(
                             onTap: () {},
                             child: SvgPicture.asset(
@@ -105,43 +89,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                   SizedBox(height: 32),
                   Row(
+                    textDirection: Directionality.of(context),
                     children: [
-                      Expanded(
-                        child: CustomNameFormField(
-                          controller: fNameController,
-                          textAlign: TextAlign.center,
-                          textInputType: TextInputType.name,
-                          // label: 'الاسم الاخير',
-                          hintText: 'الاسم الاخير',
-                          horizontal: 8,
-                          vertical: 20,
-
-                          validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
-                              return "الاسم الأخير مطلوب";
-                            }
-
-                            if (value.trim().length < 2) {
-                              return "ادخل اسم أخير صحيح";
-                            }
-
-                            return null;
-                          },
-                        ),
-                      ),
-
-                      const SizedBox(width: 12),
-
                       Expanded(
                         child: CustomNameFormField(
                           controller: lNameController,
                           textAlign: TextAlign.center,
                           textInputType: TextInputType.name,
-                          // label: 'الاسم الاول',
                           hintText: 'الاسم الاول',
                           horizontal: 8,
                           vertical: 20,
-
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
                               return "الاسم الأول مطلوب";
@@ -155,6 +112,28 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           },
                         ),
                       ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: CustomNameFormField(
+                          controller: fNameController,
+                          textAlign: TextAlign.center,
+                          textInputType: TextInputType.name,
+                          hintText: 'الاسم الاخير',
+                          horizontal: 8,
+                          vertical: 20,
+                          validator: (value) {
+                            if (value == null || value.trim().isEmpty) {
+                              return "الاسم الأخير مطلوب";
+                            }
+
+                            if (value.trim().length < 2) {
+                              return "ادخل اسم أخير صحيح";
+                            }
+
+                            return null;
+                          },
+                        ),
+                      ),
                     ],
                   ),
                   SizedBox(height: 32),
@@ -162,6 +141,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     controller: cityController,
                     readOnly: true,
                     hintText: "المدينة",
+                    textAlign: TextAlign.start,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
                         return "من فضلك اختر مدينة";
@@ -169,17 +149,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       return null;
                     },
                     suffixIcon: Padding(
-                      padding: const EdgeInsets.only(
-                        right: 13,
-                        top: 10,
-                        bottom: 10,
-                        left: 8,
-                      ),
-                      child: SvgPicture.asset(AppIcons.city),
-                    ),
-                    prefixIcon: Padding(
                       padding: const EdgeInsets.all(20),
                       child: SvgPicture.asset(AppIcons.arrowDown),
+                    ),
+                    prefixIcon: Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: 13,
+                        top: 10,
+                        bottom: 10,
+                        end: 8,
+                      ),
+                      child: SvgPicture.asset(AppIcons.city),
                     ),
                     onTap: () async {
                       final city = await showModalBottomSheet<String>(
@@ -194,17 +174,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                   SizedBox(height: 32),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
+                    textDirection: Directionality.of(context),
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      const Text(
-                        'مدعو بواسطة مستخدم ؟',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black,
-                        ),
-                      ),
-                      const SizedBox(width: 10),
                       GestureDetector(
                         onTap: toggleAgree,
                         child: Container(
@@ -212,7 +184,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           height: 25,
                           decoration: BoxDecoration(
                             color: isAgreed ? AppColors.red : Colors.white,
-                            border: BoxBorder.all(color: AppColors.gray),
+                            border: Border.all(color: AppColors.gray),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: isAgreed
@@ -224,6 +196,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   ),
                                 )
                               : null,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      const Text(
+                        'مدعو بواسطة مستخدم ؟',
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black,
                         ),
                       ),
                     ],

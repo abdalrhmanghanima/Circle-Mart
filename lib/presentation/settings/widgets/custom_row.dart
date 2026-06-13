@@ -24,9 +24,8 @@ class CustomRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 16),
       child: GestureDetector(
         onTap: onTap,
-        child: Directionality(
-          textDirection: TextDirection.rtl,
-          child: Row(
+        child:Row(
+          textDirection: Directionality.of(context),
             children: [
               SvgPicture.asset(prefixIcon),
 
@@ -51,7 +50,7 @@ class CustomRow extends StatelessWidget {
                   : const SizedBox(),
             ],
           ),
-        ),
+
       ),
     );
   }

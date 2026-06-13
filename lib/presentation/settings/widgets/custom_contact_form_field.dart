@@ -26,7 +26,7 @@ class CustomContactFormField extends StatelessWidget {
         validator: validator,
         controller: controller,
         textAlign: TextAlign.start,
-        textDirection: TextDirection.rtl,
+        textDirection: Directionality.of(context),
         decoration: InputDecoration(
           prefixIconConstraints: const BoxConstraints(
             minWidth: 20,
