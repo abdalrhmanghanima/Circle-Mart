@@ -1,10 +1,15 @@
-import 'package:circle_mart_app/core/utils/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
+import 'package:circle_mart_app/core/extensions/num_extensions.dart';
+import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/core/utils/app_images.dart';
-import 'package:circle_mart_app/presentation/auth/widgets/custom_button.dart';
+import 'package:circle_mart_app/presentation/components/custom_asset_image/custom_asset_image.dart';
 import 'package:circle_mart_app/presentation/settings/widgets/custom_contact_form_field.dart';
-import 'package:circle_mart_app/presentation/shared/custom_app_bar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+
+import '../../components/custom_app_bar/custom_app_bar.dart';
+import '../../components/custom_button/custom_button.dart';
 
 class ContactScreen extends StatefulWidget {
   const ContactScreen({super.key});
@@ -30,11 +35,13 @@ class _ContactScreenState extends State<ContactScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
-        title: 'تواصل معنا',
-        iconPath: AppIcons.arrowRight,
+        showToolBar: true,
+        title: (AppTranslate.contactUs).tr(),
+        iconPath:isArabic?AppIcons.arrowRight:AppIcons.arrowLeft,
         onPressed: () => Navigator.pop(context),
       ),
       body: Padding(
@@ -43,58 +50,62 @@ class _ContactScreenState extends State<ContactScreen> {
           key: formKey,
           child: Column(
             children: [
-              Image.asset(AppImages.contact),
-              SizedBox(height: 50),
+              CustomAssetImage(
+                assetName: AppImages.contact,
+                height: 150.h,
+                width: 196.w,
+              ),
+              SizedBox(height: 48.h),
               CustomContactFormField(
-                hint: "الاسم",
+                hint: AppTranslate.name.tr(),
                 prefixIcon: AppIcons.person,
                 controller: nameController,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'ادخل الاسم';
+                    return AppTranslate.enterName.tr();
                   }
                   if (value.trim().length < 2) {
-                    return 'الاسم قصير جدا';
+                    return AppTranslate.shortName.tr();
                   }
                   return null;
                 },
               ),
               CustomContactFormField(
-                hint: "البريد الالكتروني",
+                hint: AppTranslate.email.tr(),
                 prefixIcon: AppIcons.mail,
                 controller: mailController,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'ادخل البريد الالكتروني';
+                    return AppTranslate.enterEmail.tr();
                   }
 
                   if (!RegExp(
                     r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
                   ).hasMatch(value)) {
-                    return 'البريد الالكتروني غير صحيح';
+                    return AppTranslate.invalidEmail.tr();
                   }
 
                   return null;
                 },
               ),
               CustomContactFormField(
-                hint: "عنوان الرسالة",
+                hint: AppTranslate.messageTitle.tr(),
                 prefixIcon: AppIcons.save,
                 controller: titleController,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'ادخل عنوان الرسالة';
+                    return AppTranslate.enterMessageTitle.tr();
                   }
                   return null;
                 },
               ),
               CustomContactFormField(
-                hint: "الرسالة",
+                hint: AppTranslate.message.tr(),
                 prefixIcon: AppIcons.message,
                 controller: messageController,
                 validator: (value) {
                   if (value == null || value.trim().isEmpty) {
-                    return 'اكتب الرسالة';
+                    return AppTranslate.writeMessage.tr();
                   }
                   return null;
                 },
@@ -107,8 +118,9 @@ class _ContactScreenState extends State<ContactScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: CustomButton(
-            text: "ارسال",
-            onPressed: () {
+            title: AppTranslate.send.tr(),
+            bg: AppColors.red,
+            onTap: () {
               if (formKey.currentState!.validate()) {}
             },
           ),

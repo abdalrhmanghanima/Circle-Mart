@@ -1,4 +1,5 @@
-import 'package:circle_mart_app/core/utils/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/text_styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -23,6 +24,7 @@ class CustomContactFormField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 25),
       child: TextFormField(
+        style: AppTextStyles().normalText(fontSize: 16).textColorBold(AppColors.black),
         validator: validator,
         controller: controller,
         textAlign: TextAlign.start,
@@ -33,7 +35,7 @@ class CustomContactFormField extends StatelessWidget {
             minHeight: 20,
           ),
           hintText: hint,
-          hintStyle: TextStyle(fontSize: 16, color: AppColors.gray),
+          hintStyle: AppTextStyles().normalText(fontSize: 16).textColorNormal(AppColors.gray),
           prefixIcon: Padding(
             padding: const EdgeInsets.all(8),
             child: SvgPicture.asset(prefixIcon, width: 25, height: 25),

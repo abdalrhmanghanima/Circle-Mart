@@ -1,5 +1,6 @@
 class AppIcons{
   static const String arrowRight = "assets/icons/arrow_right.svg";
+  static const String arrowChevronRight = "assets/icons/arrow_chevron_right.svg";
   static const String logoGray = "assets/icons/logo_gray.svg";
   static const String addRed = "assets/icons/add_red.svg";
   static const String city = "assets/icons/city.svg";
@@ -17,7 +18,7 @@ class AppIcons{
   static const String star = "assets/icons/star.svg";
   static const String favourite = "assets/icons/favourite.svg";
   static const String box = "assets/icons/box.svg";
-  static const String arrowLeft = "assets/icons/arrow_left.svg";
+  static const String arrowChevronLeft = "assets/icons/arrow_chevron_left.svg";
   static const String editTransparent = "assets/icons/edit_transparent.svg";
   static const String language = "assets/icons/language.svg";
   static const String contact = "assets/icons/contact.svg";
@@ -31,4 +32,6 @@ class AppIcons{
   static const String save = "assets/icons/save.svg";
   static const String message = "assets/icons/message.svg";
   static const String rectangle = "assets/icons/rectangle.svg";
+  static const String circleTextLogo = "assets/icons/logo_circle_text.svg";
+  static const String arrowLeft = "assets/icons/arrow_left.svg";
 }

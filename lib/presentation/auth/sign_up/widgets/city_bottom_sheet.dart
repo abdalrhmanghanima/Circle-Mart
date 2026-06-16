@@ -1,8 +1,12 @@
-import 'package:circle_mart_app/core/utils/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
+import 'package:circle_mart_app/core/navigator/navigator.dart';
+import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
-import 'package:circle_mart_app/presentation/auth/widgets/custom_button.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../components/custom_button/custom_button.dart';
 
 class CityBottomSheet extends StatefulWidget {
   const CityBottomSheet({super.key});
@@ -55,19 +59,20 @@ class _CityBottomSheetState extends State<CityBottomSheet> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  "المحافظة",
+                  (AppTranslate.governorate).tr(),
                   style: TextStyle(
                     color: AppColors.black,
                     fontSize: 20,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
-                SvgPicture.asset(AppIcons.cancel),
+                InkWell(
+                    onTap: () => NavigatorHandler.pop(),
+                    child: SvgPicture.asset(AppIcons.cancel)),
               ],
             ),
             SizedBox(height: 30),
             Row(
-              textDirection: Directionality.of(context),
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 GestureDetector(
@@ -99,7 +104,6 @@ class _CityBottomSheetState extends State<CityBottomSheet> {
             ),
             SizedBox(height: 30),
             Row(
-              textDirection: Directionality.of(context),
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 GestureDetector(
@@ -131,8 +135,9 @@ class _CityBottomSheetState extends State<CityBottomSheet> {
             ),
             SizedBox(height: 25),
             CustomButton(
-              text: "تأكيد",
-              onPressed: () {
+              title: AppTranslate.confirm.tr(),
+              bg: AppColors.red,
+              onTap: () {
                 Navigator.pop(
                   context,
                   selectedCity,

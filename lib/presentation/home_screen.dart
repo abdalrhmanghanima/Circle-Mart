@@ -1,20 +1,21 @@
-import 'package:circle_mart_app/core/utils/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
+import 'package:circle_mart_app/presentation/categories/screens/categories_screen.dart';
 import 'package:circle_mart_app/presentation/settings/screens/settings_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class Root extends StatefulWidget {
-  const Root({super.key});
+class HomeScreen extends StatefulWidget {
+  const HomeScreen({super.key});
 
   @override
-  State<Root> createState() => _RootState();
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _RootState extends State<Root> {
+class _HomeScreenState extends State<HomeScreen> {
   int currentScreen = 0;
   final List<Widget> screens = [
-    HomeScreen(),
+    HomeTab(),
     CategoriesScreen(),
     MapScreen(),
     SettingsTab(),
@@ -36,9 +37,7 @@ class _RootState extends State<Root> {
             ),
           ],
         ),
-        child: Directionality(
-          textDirection: Directionality.of(context),
-          child: BottomNavigationBar(
+        child: BottomNavigationBar(
             elevation: 0,
             backgroundColor: AppColors.primary,
             type: BottomNavigationBarType.fixed,
@@ -111,38 +110,19 @@ class _RootState extends State<Root> {
               ),
             ],
           ),
-        ),
       ),
     );
   }
 }
 
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+class HomeTab extends StatelessWidget {
+  const HomeTab({super.key});
 
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      backgroundColor: Colors.red,
-      body: Center(
-        child: Column(
-          children: [
-            Text('Home Screen', style: TextStyle(color: Colors.black)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class CategoriesScreen extends StatelessWidget {
-  const CategoriesScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: Colors.blue,
-      body: Center(child: Text('Categories Screen')),
+      backgroundColor: Colors.white,
+      body: Center(child: Text('Home Screen', style: TextStyle(color: Colors.black))),
     );
   }
 }

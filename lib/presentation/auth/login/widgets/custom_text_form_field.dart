@@ -1,4 +1,4 @@
-import 'package:circle_mart_app/core/utils/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextFormField extends StatelessWidget {
@@ -63,6 +63,7 @@ class CustomTextFormField extends StatelessWidget {
         ),
         errorStyle: const TextStyle(color: AppColors.red),
         hintText: hintText,
+          helperText: ' ',
         hintStyle: TextStyle(
           color: AppColors.black,
           fontSize: 16,

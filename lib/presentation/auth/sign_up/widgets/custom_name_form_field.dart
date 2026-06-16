@@ -1,4 +1,4 @@
-import 'package:circle_mart_app/core/utils/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomNameFormField extends StatelessWidget {
@@ -43,6 +43,7 @@ class CustomNameFormField extends StatelessWidget {
             fontWeight: FontWeight.w800,
           ),
           decoration: InputDecoration(
+            helperText: ' ',
             hintText: hintText ?? "",
             hintStyle: TextStyle(
               color: AppColors.gray,

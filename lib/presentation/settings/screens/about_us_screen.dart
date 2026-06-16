@@ -1,19 +1,24 @@
-import 'package:circle_mart_app/core/utils/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/text_styles.dart';
+import 'package:circle_mart_app/core/extensions/num_extensions.dart';
+import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
-import 'package:circle_mart_app/presentation/shared/custom_app_bar.dart';
+import 'package:circle_mart_app/presentation/components/custom_svg/CustomSvgIcon.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
+import '../../components/custom_app_bar/custom_app_bar.dart';
 class AboutUsScreen extends StatelessWidget {
   const AboutUsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
-        title: 'عن التطبيق',
-        iconPath: AppIcons.arrowRight,
+        showToolBar: true,
+        title: (AppTranslate.aboutApp).tr(),
+        iconPath:isArabic?AppIcons.arrowRight:AppIcons.arrowLeft,
         onPressed: () => Navigator.pop(context),
       ),
       body: Padding(
@@ -23,57 +28,36 @@ class AboutUsScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Center(
-                child: SvgPicture.asset(
-                  AppIcons.closedLogo,
-                  height: 45,
-                  width: 45,
-                ),
+                child:
+                CustomSvgIcon(assetName: AppIcons.closedLogo,
+                  height: 38.h,
+                  width: 62.w,)
               ),
-              SizedBox(height: 22),
+              SizedBox(height: 22.h),
               Center(
-                child: SvgPicture.asset(
-                  AppIcons.circleText,
-                  height: 50,
-                  width: 50,
-                ),
+                child:CustomSvgIcon(assetName:
+                AppIcons.circleTextLogo,
+                  height: 60.h,
+                  width: 135.w,)
               ),
-              SizedBox(height: 8),
-              Center(
-                child: Text(
-                  "Your Pucket Supermarket",
-                  style: TextStyle(
-                    color: AppColors.black,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ),
-              SizedBox(height: 30),
+              SizedBox(height: 30.h),
               Row(
                 textDirection: Directionality.of(context),
                 children: [
-                  SvgPicture.asset(AppIcons.rectangle),
-                  SizedBox(width: 8),
+                  CustomSvgIcon(assetName: AppIcons.rectangle,width: 13.w,height: 33.h,),
+                  SizedBox(width: 8.w),
                   Text(
-                    "من نحن",
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.black,
-                    ),
+                    AppTranslate.aboutUs.tr(),
+                    style: AppTextStyles().normalText(fontSize: 18).textColorBold(AppColors.black),
                   ),
                 ],
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 20.h),
               Text(
-                "هو ببساطة نص شكلي (بمعنى أن الغاية هي الشكل وليس\n المحتوى) ويُستخدم في صناعات المطابع ودور النشر. كان\n لوريم إيبسوم ولايزال المعيار للنص الشكلي منذ القرن\n الخامس عشر عندما قامت مطبعة مجهولة برص مجموعة من\n الأحرف بشكل عشوائي أخذتها من نص",
+                "هو ببساطة نص شكلي (بمعنى أن الغاية هي الشكل وليس المحتوى) ويُستخدم في صناعات المطابع ودور النشر. كان لوريم إيبسوم ولايزال المعيار للنص الشكلي منذ القرن الخامس عشر عندما قامت مطبعة مجهولة برص مجموعة من الأحرف بشكل عشوائي أخذتها من نص",
                 textDirection: Directionality.of(context),
                 textAlign: TextAlign.start,
-                style: TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.gray,
-                ),
+                style: AppTextStyles().normalText().textColorNormal(AppColors.gray),
               ),
             ],
           ),

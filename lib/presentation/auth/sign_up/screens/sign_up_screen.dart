@@ -1,13 +1,19 @@
-import 'package:circle_mart_app/core/utils/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
+import 'package:circle_mart_app/core/app_theme/text_styles.dart';
+import 'package:circle_mart_app/core/extensions/num_extensions.dart';
+import 'package:circle_mart_app/core/navigator/navigator.dart';
+import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
-import 'package:circle_mart_app/presentation/auth/screens/sign_with_phone_screen.dart';
-import 'package:circle_mart_app/presentation/auth/widgets/city_bottom_sheet.dart';
-import 'package:circle_mart_app/presentation/auth/widgets/custom_button.dart';
-import 'package:circle_mart_app/presentation/auth/widgets/custom_name_form_field.dart';
-import 'package:circle_mart_app/presentation/auth/widgets/custom_text_form_field.dart';
-import 'package:circle_mart_app/presentation/shared/custom_app_bar.dart';
+import 'package:circle_mart_app/presentation/auth/login/widgets/custom_text_form_field.dart';
+import 'package:circle_mart_app/presentation/auth/sign_up/widgets/city_bottom_sheet.dart';
+import 'package:circle_mart_app/presentation/auth/sign_up/widgets/custom_name_form_field.dart';
+import 'package:circle_mart_app/presentation/home_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../components/custom_app_bar/custom_app_bar.dart';
+import '../../../components/custom_button/custom_button.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -39,9 +45,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
     return Scaffold(
       backgroundColor: AppColors.primary,
-      appBar: CustomAppBar(title: "انشاء حساب", iconPath: AppIcons.arrowRight),
+      appBar: CustomAppBar(
+        title: AppTranslate.createAccount.tr(),
+        iconPath:isArabic?AppIcons.arrowRight:AppIcons.arrowLeft,
+        showToolBar: true,
+        spacing: 0,
+        fontSize: 18,
+        onPressed: () => NavigatorHandler.pop(),
+      ),
       body: SingleChildScrollView(
         child: Center(
           child: Padding(
@@ -56,8 +70,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
               child: Column(
                 children: [
                   Container(
-                    height: 124,
-                    width: 124,
+                    height: 124.w,
+                    width: 124.w,
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(16),
@@ -73,61 +87,60 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           ),
                         ),
                         PositionedDirectional(
-                          bottom: 3,
+                          bottom: 3.5,
                           start: 5,
                           child: InkWell(
                             onTap: () {},
                             child: SvgPicture.asset(
                               AppIcons.addRed,
-                              height: 22,
-                              width: 22,
+                              height: 22.w,
+                              width: 22.w,
                             ),
                           ),
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(height: 32),
+                  SizedBox(height: 32.h),
                   Row(
-                    textDirection: Directionality.of(context),
                     children: [
                       Expanded(
                         child: CustomNameFormField(
-                          controller: lNameController,
+                          controller: fNameController,
                           textAlign: TextAlign.center,
                           textInputType: TextInputType.name,
-                          hintText: 'الاسم الاول',
+                          hintText: AppTranslate.firstName.tr(),
                           horizontal: 8,
                           vertical: 20,
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return "الاسم الأول مطلوب";
+                              return AppTranslate.firstNameRequired.tr();
                             }
 
                             if (value.trim().length < 2) {
-                              return "ادخل اسم أول صحيح";
+                              return AppTranslate.invalidFirstName.tr();
                             }
 
                             return null;
                           },
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      SizedBox(width: 12.w),
                       Expanded(
                         child: CustomNameFormField(
-                          controller: fNameController,
+                          controller: lNameController,
                           textAlign: TextAlign.center,
                           textInputType: TextInputType.name,
-                          hintText: 'الاسم الاخير',
+                          hintText: AppTranslate.lastName.tr(),
                           horizontal: 8,
                           vertical: 20,
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
-                              return "الاسم الأخير مطلوب";
+                              return AppTranslate.lastNameRequired.tr();
                             }
 
                             if (value.trim().length < 2) {
-                              return "ادخل اسم أخير صحيح";
+                              return AppTranslate.invalidLastName.tr();
                             }
 
                             return null;
@@ -136,15 +149,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 32),
+                  SizedBox(height: 32.h),
                   CustomTextFormField(
                     controller: cityController,
                     readOnly: true,
-                    hintText: "المدينة",
+                    hintText: AppTranslate.city.tr(),
                     textAlign: TextAlign.start,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return "من فضلك اختر مدينة";
+                        return AppTranslate.selectCity.tr();
                       }
                       return null;
                     },
@@ -172,7 +185,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       }
                     },
                   ),
-                  SizedBox(height: 32),
+                  SizedBox(height: 32.h),
                   Row(
                     textDirection: Directionality.of(context),
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -180,8 +193,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       GestureDetector(
                         onTap: toggleAgree,
                         child: Container(
-                          width: 25,
-                          height: 25,
+                          width: 25.w,
+                          height: 25.h,
                           decoration: BoxDecoration(
                             color: isAgreed ? AppColors.red : Colors.white,
                             border: Border.all(color: AppColors.gray),
@@ -198,14 +211,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               : null,
                         ),
                       ),
-                      const SizedBox(width: 10),
-                      const Text(
-                        'مدعو بواسطة مستخدم ؟',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black,
-                        ),
+                      SizedBox(width: 10.w),
+                Text(
+                  AppTranslate.invitedByUser.tr(),
+
+                        style: AppTextStyles().normalText(),
                       ),
                     ],
                   ),
@@ -219,17 +229,13 @@ class _SignUpScreenState extends State<SignUpScreen> {
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: CustomButton(
-            text: "تأكيد",
-            onPressed: () {
+            title: AppTranslate.confirm.tr(),
+            onTap: () {
               if (formKey.currentState!.validate()) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => SignWithPhoneScreen(),
-                  ),
-                );
+                NavigatorHandler.push(HomeScreen());
               }
             },
+            bg: AppColors.red,
           ),
         ),
       ),
