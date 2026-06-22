@@ -7,50 +7,48 @@ import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/auth/login/widgets/custom_text_form_field.dart';
 import 'package:circle_mart_app/presentation/auth/sign_up/widgets/city_bottom_sheet.dart';
 import 'package:circle_mart_app/presentation/auth/sign_up/widgets/custom_name_form_field.dart';
-import 'package:circle_mart_app/presentation/home_screen.dart';
+import 'package:circle_mart_app/presentation/home/screens/home_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../components/custom_app_bar/custom_app_bar.dart';
 import '../../../components/custom_button/custom_button.dart';
+import '../provider/user_invitation/user_invitation_provider.dart';
 
-class SignUpScreen extends StatefulWidget {
+class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
 
   @override
-  State<SignUpScreen> createState() => _SignUpScreenState();
+  ConsumerState<SignUpScreen> createState() => _SignUpScreenState();
 }
 
-class _SignUpScreenState extends State<SignUpScreen> {
+class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   final TextEditingController fNameController = TextEditingController();
   final TextEditingController lNameController = TextEditingController();
   final TextEditingController cityController = TextEditingController();
+  final TextEditingController codeController = TextEditingController();
   final formKey = GlobalKey<FormState>();
-  bool isAgreed = false;
-
-  void toggleAgree() {
-    setState(() {
-      isAgreed = !isAgreed;
-    });
-  }
 
   @override
   void dispose() {
     fNameController.dispose();
     lNameController.dispose();
     cityController.dispose();
+    codeController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final isArabic = context.locale.languageCode == "ar";
+    final isInvited = ref.watch(isInvitedProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
         title: AppTranslate.createAccount.tr(),
-        iconPath:isArabic?AppIcons.arrowRight:AppIcons.arrowLeft,
+        iconPath: isArabic ? AppIcons.arrowRight : AppIcons.arrowLeft,
         showToolBar: true,
         spacing: 0,
         fontSize: 18,
@@ -113,11 +111,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           horizontal: 8,
                           vertical: 20,
                           validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
+                            if (value == null || value
+                                .trim()
+                                .isEmpty) {
                               return AppTranslate.firstNameRequired.tr();
                             }
 
-                            if (value.trim().length < 2) {
+                            if (value
+                                .trim()
+                                .length < 2) {
                               return AppTranslate.invalidFirstName.tr();
                             }
 
@@ -135,11 +137,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           horizontal: 8,
                           vertical: 20,
                           validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
+                            if (value == null || value
+                                .trim()
+                                .isEmpty) {
                               return AppTranslate.lastNameRequired.tr();
                             }
 
-                            if (value.trim().length < 2) {
+                            if (value
+                                .trim()
+                                .length < 2) {
                               return AppTranslate.invalidLastName.tr();
                             }
 
@@ -187,38 +193,53 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   ),
                   SizedBox(height: 32.h),
                   Row(
-                    textDirection: Directionality.of(context),
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       GestureDetector(
-                        onTap: toggleAgree,
+                        onTap: ref.read(isInvitedProvider.notifier).toggle,
                         child: Container(
                           width: 25.w,
                           height: 25.h,
                           decoration: BoxDecoration(
-                            color: isAgreed ? AppColors.red : Colors.white,
+                            color: isInvited ? AppColors.red : Colors.white,
                             border: Border.all(color: AppColors.gray),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: isAgreed
+                          child: isInvited
                               ? Padding(
-                                  padding: const EdgeInsets.all(3),
-                                  child: SvgPicture.asset(
-                                    AppIcons.checkWhite,
-                                    fit: BoxFit.fitWidth,
-                                  ),
-                                )
+                            padding: const EdgeInsets.all(5),
+                            child: SvgPicture.asset(
+                              AppIcons.checkWhite,
+                              fit: BoxFit.fitWidth,
+                            ),
+                          )
                               : null,
                         ),
                       ),
                       SizedBox(width: 10.w),
-                Text(
-                  AppTranslate.invitedByUser.tr(),
-
+                      Text(
+                        AppTranslate.invitedByUser.tr(),
                         style: AppTextStyles().normalText(),
                       ),
                     ],
                   ),
+                  SizedBox(height: 12.h,),
+                  isInvited ?
+                  CustomTextFormField(
+                    controller: codeController,
+                    hintText: AppTranslate.enterCode.tr(),
+                    textAlign: TextAlign.start,
+                    hintColor: AppColors.gray,
+                    validator: (value) {
+                      if (isInvited && (value == null || value
+                          .trim()
+                          .isEmpty)) {
+                        return AppTranslate.enterInvitationCode;
+                      }
+                      return null;
+                    },
+                  )
+                      : SizedBox.shrink(),
                 ],
               ),
             ),

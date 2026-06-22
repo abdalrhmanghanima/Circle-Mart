@@ -47,5 +47,21 @@
   "write_message": "اكتب الرسالة",
   "send": "ارسال",
   "about_us": "من نحن",
-  "categories": "الاقسام"
+  "categories": "الاقسام",
+  "enter_code" : "ادخل الكود",
+  "enter_invitation_code": "من فضلك ادخل كود الدعوة",
+  "welcome_message": "أهلاً وسهلاً",
+  "specific_product": "منتج معين .. ؟",
+  "latest_products": "أحدث المنتجات",
+  "view_all": "عرض الكل",
+  "product_details": "تفاصيل المنتج",
+  "price": "السعر :",
+  "total_price": "الاجمالي :",
+  "add_to_cart": "اضف للسلة",
+  "products": "المنتجات",
+  "cart": "السلة",
+  "egp": "ج.م",
+  "order_now": "اطلب الآن",
+  "notifications": "الاشعارات",
+  "select_the_city": "اختر المدينة"
 }

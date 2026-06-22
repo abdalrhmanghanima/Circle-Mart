@@ -34,15 +34,17 @@ class CustomTextFormField extends StatelessWidget {
         keyboardType: textInputType??TextInputType.text,
         onChanged: onChange,
         decoration: InputDecoration(
-
           border: InputBorder.none,
           hintText: hint,
           hintStyle: AppTextStyles().normalText().textColorNormal(AppColors.inputHint),
           suffixIcon: suffix,
           prefixIcon: prefix,
           suffixIconConstraints:   BoxConstraints(maxHeight: 24.h,maxWidth:96.w,minWidth: 45.w,),
-          prefixIconConstraints:  BoxConstraints(maxHeight: 24.h,maxWidth:96.w,minWidth: 45.w),
+          prefixIconConstraints:  BoxConstraints(maxHeight: 21.h,maxWidth:96.w,minWidth: 9.w),
           counterText: '',
+          contentPadding: EdgeInsets.symmetric(
+            vertical: 18.h,
+          ),
 
         ),
       ),

@@ -48,4 +48,20 @@ class AppTranslate {
   static const send = 'send';
   static const aboutUs = 'about_us';
   static const categories = 'categories';
+  static const enterCode = 'enter_code';
+  static const enterInvitationCode = 'enter_invitation_code';
+  static const welcomeMessage = 'welcome_message';
+  static const specificProduct = 'specific_product';
+  static const latestProducts = 'latest_products';
+  static const viewAll = 'view_all';
+  static const productDetails = 'product_details';
+  static const price = 'price';
+  static const total = 'total_price';
+  static const addToCart = 'add_to_cart';
+  static const products = 'products';
+  static const cart = 'cart';
+  static const egp = 'egp';
+  static const orderNow = 'order_now';
+  static const notifications = 'notifications';
+  static const selectTheCity = 'select_the_city';
 }

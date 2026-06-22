@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:circle_mart_app/core/app_theme/text_styles.dart';
 import 'package:circle_mart_app/core/dimens/dimens.dart';
@@ -6,65 +5,51 @@ import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_images.dart';
+import 'package:circle_mart_app/presentation/auth/login/provider/otp_provider/otp_provider.dart';
 import 'package:circle_mart_app/presentation/auth/sign_up/screens/sign_up_screen.dart';
 import 'package:circle_mart_app/presentation/components/custom_asset_image/custom_asset_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pinput/pinput.dart';
 
 import '../../../components/custom_button/custom_button.dart';
-class OtpBottomSheet extends StatefulWidget {
+
+class OtpBottomSheet extends ConsumerStatefulWidget {
   final String phone;
 
   const OtpBottomSheet({super.key, required this.phone});
 
   @override
-  State<OtpBottomSheet> createState() => _OtpBottomSheetState();
+  ConsumerState<OtpBottomSheet> createState() => _OtpBottomSheetState();
 }
 
-class _OtpBottomSheetState extends State<OtpBottomSheet> {
+class _OtpBottomSheetState extends ConsumerState<OtpBottomSheet> {
   final TextEditingController otpController = TextEditingController();
-
-  int seconds = 60;
-  Timer? timer;
-
-  @override
-  void initState() {
-    super.initState();
-    startTimer();
-  }
-
-  void startTimer() {
-    timer = Timer.periodic(const Duration(seconds: 1), (_) {
-      if (seconds > 0) {
-        setState(() {
-          seconds--;
-        });
-      } else {
-        timer?.cancel();
-      }
-    });
-  }
-
   String formatTime(int seconds) {
-    final minutes = (seconds ~/ 60).toString().padLeft(2, '0');
-    final secs = (seconds % 60).toString().padLeft(2, '0');
+    final minutes =
+    (seconds ~/ 60).toString().padLeft(2, '0');
+    final secs =
+    (seconds % 60).toString().padLeft(2, '0');
 
     return '$minutes:$secs';
   }
 
   @override
   void dispose() {
-    timer?.cancel();
     otpController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final seconds = ref.watch(otpTimerProvider);
     return Padding(
       padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom,
+        bottom: MediaQuery
+            .of(context)
+            .viewInsets
+            .bottom,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -94,9 +79,9 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
                   Text(
                     AppTranslate.verificationMessage.tr(
                       args: [widget.phone],
-                    ),                    style: AppTextStyles()
-                        .normalText(fontSize: 18)
-                        .textColorNormal(AppColors.black),
+                    ), style: AppTextStyles()
+                      .normalText(fontSize: 18)
+                      .textColorNormal(AppColors.black),
                     textAlign: TextAlign.center,
                   ),
                   SizedBox(height: 16.h),
@@ -167,13 +152,16 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
                       top: 20,
                     ),
                     child: Row(
-                      textDirection: Directionality.of(context),
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          (AppTranslate.resendCode).tr(),
-                          style: AppTextStyles().normalText().textColorNormal(
-                            AppColors.red,
+                        InkWell(
+                          onTap:seconds==0? () {
+                            //resend
+                          }:null,
+                          child: Text(
+                            (AppTranslate.resendCode).tr(),
+                            style:seconds==0? AppTextStyles().normalText().textColorNormal(AppColors.red,
+                            ):AppTextStyles().normalText().textColorNormal(AppColors.gray),
                           ),
                         ),
                         Text(
@@ -186,7 +174,7 @@ class _OtpBottomSheetState extends State<OtpBottomSheet> {
                   SizedBox(height: 30.h),
                   CustomButton(
                     title: (AppTranslate.confirm).tr(),
-                     onTap: () {
+                    onTap: () {
                       NavigatorHandler.push(SignUpScreen());
                     },
                     bg: AppColors.red,

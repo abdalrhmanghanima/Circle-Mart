@@ -47,5 +47,21 @@
   "write_message": "Write your message",
   "send": "Send",
   "about_us": "Who We Are",
-  "categories": "categories"
+  "categories": "categories",
+  "enter_code" : "Enter Code",
+  "enter_invitation_code": "Please enter invitation code",
+  "welcome_message": "Hello",
+  "specific_product": "A specific product...?",
+  "latest_products": "Latest Products",
+  "view_all": "View All",
+  "product_details": "Product Details",
+  "price": "Price :",
+  "total_price": "Total :",
+  "add_to_cart": "Add To Cart",
+  "products": "Products",
+  "cart": "Cart",
+  "egp": "EGP",
+  "order_now": "Order Now",
+  "notifications": "Notifications",
+  "select_the_city": "Select City"
 }

@@ -10,6 +10,6 @@ const String appId ='';
 
 const String appPackageName = '';
 var appLanguage  = [
-  AppLanguage('English', 'English', 'en', ''),
   AppLanguage('العربية', 'Arabic', 'ar', ''),
+  AppLanguage('English', 'English', 'en', ''),
 ];

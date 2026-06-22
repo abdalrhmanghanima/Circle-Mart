@@ -10,6 +10,7 @@ class AppIcons{
   static const String circleText = "assets/icons/circle.svg";
   static const String phone = "assets/icons/phone.svg";
   static const String cutLogoGray = "assets/icons/cut_logo_gray.svg";
+  static const String cutLogoGrayEn = "assets/icons/cut_logo_gray_en.svg";
   static const String home = "assets/icons/home.svg";
   static const String categories = "assets/icons/categories.svg";
   static const String map = "assets/icons/map.svg";
@@ -34,4 +35,20 @@ class AppIcons{
   static const String rectangle = "assets/icons/rectangle.svg";
   static const String circleTextLogo = "assets/icons/logo_circle_text.svg";
   static const String arrowLeft = "assets/icons/arrow_left.svg";
+  static const String redLogo = "assets/icons/red_logo.svg";
+  static const String arrowDownWhite = "assets/icons/arrow_down_white.svg";
+  static const String cart = "assets/icons/cart.svg";
+  static const String notification = "assets/icons/notification.svg";
+  static const String pin = "assets/icons/pin.svg";
+  static const String search = "assets/icons/search.svg";
+  static const String arrowLeftRed = "assets/icons/arrow_left_red.svg";
+  static const String addToCart = "assets/icons/add_cart.svg";
+  static const String favouriteGray = "assets/icons/favourite_gray.svg";
+  static const String favouriteRed = "assets/icons/favourite_red.svg";
+  static const String tag = "assets/icons/tag.svg";
+  static const String minus = "assets/icons/minus.svg";
+  static const String plus = "assets/icons/plus.svg";
+  static const String delete = "assets/icons/delete.svg";
+  static const String cartRed = "assets/icons/cart_red.svg";
+  static const String splashBanner = "assets/icons/splash_banner.svg";
 }

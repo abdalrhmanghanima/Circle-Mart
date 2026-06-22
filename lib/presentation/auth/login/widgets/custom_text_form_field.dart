@@ -12,11 +12,12 @@ class CustomTextFormField extends StatelessWidget {
     this.validator,
     this.onTap,
     this.keyboardType,
-    this.textAlign = TextAlign.end,
+    this.textAlign = TextAlign.end, this.hintColor,
   });
 
   final TextEditingController controller;
   final String? hintText;
+  final Color? hintColor;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
   final bool readOnly;
@@ -28,7 +29,6 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      textDirection: Directionality.of(context),
       controller: controller,
       textAlign: textAlign,
       readOnly: readOnly,
@@ -65,7 +65,7 @@ class CustomTextFormField extends StatelessWidget {
         hintText: hintText,
           helperText: ' ',
         hintStyle: TextStyle(
-          color: AppColors.black,
+          color:hintColor?? AppColors.black,
           fontSize: 16,
           fontWeight: FontWeight.w600
         ),

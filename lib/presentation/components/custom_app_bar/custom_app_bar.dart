@@ -18,6 +18,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final bool? showToolBar;
   final double? elevation;
+  final double? leadingHeight;
+  final double? leadingWidth;
   final Color? bgColor;
   final SystemUiOverlayStyle? systemUiOverlayStyle;
   final String? iconPath;
@@ -39,7 +41,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       this.bgColor,
       this.systemUiOverlayStyle,
         this.iconPath,
-        this.onPressed, this.spacing,
+        this.onPressed, this.spacing, this.leadingHeight, this.leadingWidth,
       });
 
   @override
@@ -48,16 +50,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       titleSpacing:spacing?? 0,
       backgroundColor: AppColors.primary,
       leading: iconPath != null
-          ? Padding(
-        padding: const EdgeInsets.only(right: 10, left: 8),
-        child: IconButton(
-          onPressed: onPressed,
-          icon: SvgPicture.asset(iconPath!),
-        ),
-      )
+          ? IconButton(
+            onPressed: onPressed,
+            icon: SvgPicture.asset(iconPath!,width:leadingWidth??20.w ,height: leadingHeight??14.w,),
+          )
           : null,
       elevation: elevation,
       systemOverlayStyle: systemUiOverlayStyle,
+      scrolledUnderElevation: 0,
       title: CustomText(
         title: title ?? '',
         fontSize: fontSize ?? AppFonts.font_18,

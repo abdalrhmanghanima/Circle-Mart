@@ -6,7 +6,7 @@ import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/auth/login/widgets/custom_text_form_field.dart';
 import 'package:circle_mart_app/presentation/auth/login/widgets/otp_bottom_sheet.dart';
 import 'package:circle_mart_app/presentation/components/custom_button/custom_button.dart';
-import 'package:circle_mart_app/presentation/components/custom_svg/CustomSvgIcon.dart';
+import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -27,10 +27,14 @@ class _LogInScreenState extends State<LogInScreen> {
   String countryFlag = '🇪🇬';
   @override
   Widget build(BuildContext context) {
-    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final isArabic = context.locale.languageCode=="ar";
     return Scaffold(
       backgroundColor: AppColors.primary,
-      appBar: CustomAppBar(showToolBar: true,iconPath:isArabic?AppIcons.arrowRight:AppIcons.arrowLeft,),
+      appBar: CustomAppBar(
+        showToolBar: true,
+        iconPath: isArabic ?AppIcons.arrowRight :
+        AppIcons.arrowLeft,
+      ),
       body: Padding(
         padding: const EdgeInsetsDirectional.only(start: 16, end: 16),
         child: Form(
@@ -150,7 +154,7 @@ class _LogInScreenState extends State<LogInScreen> {
         child: Align(
           alignment: AlignmentDirectional.bottomEnd,
           child: CustomSvgIcon(
-            assetName: AppIcons.cutLogoGray,
+            assetName:isArabic? AppIcons.cutLogoGray:AppIcons.cutLogoGrayEn,
             height: 95.h,
             width: 124.w,
           ),

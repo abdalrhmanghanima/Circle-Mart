@@ -1,3 +1,4 @@
+import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +17,7 @@ class AppTextStyles {
       fontFamily:
       'font_regular',
       decoration: decoration,
-      decorationColor: Colors.red,
+      decorationColor: AppColors.gray,
     );
   }
 }
