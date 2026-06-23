@@ -4,9 +4,9 @@ import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
+import 'package:circle_mart_app/domain/home/products/entity/product_entity.dart';
+import 'package:circle_mart_app/presentation/components/custom_network_image/custom_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
-import '../../../../../domain/home/entity/product/product_entity.dart';
-import 'package:circle_mart_app/presentation/components/custom_asset_image/custom_asset_image.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:circle_mart_app/presentation/product_details/screen/product_details_screen.dart';
 import 'package:flutter/material.dart';
@@ -41,8 +41,8 @@ class CustomProductCard extends StatelessWidget {
                       child: Center(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(20),
-                          child: CustomAssetImage(
-                            assetName: product.image,
+                          child: CustomNetworkImage(
+                            url: product.image,
                             height: 90.h,
                             width: 136.w,
                           ),
@@ -71,7 +71,7 @@ class CustomProductCard extends StatelessWidget {
                         ),
                       ),
                     ),
-                    product.discount == null
+                    product.isOffer == false
                         ? SizedBox.shrink()
                         : PositionedDirectional(
                             end: 8.w,
@@ -85,7 +85,7 @@ class CustomProductCard extends StatelessWidget {
                               ),
                               child: Center(
                                 child: Text(
-                                  "${product.discount?.toInt()} %",
+                                  "${product.offerValue.toInt()} %",
                                   style: AppTextStyles()
                                       .normalText(fontSize: 10.sp)
                                       .textColorBold(AppColors.white),
@@ -103,7 +103,7 @@ class CustomProductCard extends StatelessWidget {
                     children: [
                       Expanded(
                         child: Text(
-                          product.name,
+                          product.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles().normalText(),
@@ -135,10 +135,8 @@ class CustomProductCard extends StatelessWidget {
                             .textColorNormal(AppColors.black),
                       ),
                       SizedBox(width: 8.w),
-                      product.priceBeforeDisc == null
-                          ? SizedBox.shrink()
-                          : Text(
-                              "${product.priceBeforeDisc?.toInt()}",
+                       Text(
+                              "${product.oldPrice.toInt()}",
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles()
@@ -149,9 +147,7 @@ class CustomProductCard extends StatelessWidget {
                                   .textColorNormal(AppColors.gray),
                             ),
                       SizedBox(width: 4.w),
-                      product.priceBeforeDisc == null
-                          ? SizedBox.shrink()
-                          : Text(
+                       Text(
                         AppTranslate.egp.tr(),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,

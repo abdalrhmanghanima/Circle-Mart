@@ -1,7 +1,7 @@
 
 
 import 'package:circle_mart_app/domain/cart/repository/cart_repo.dart';
-import 'package:circle_mart_app/domain/home/entity/product/product_entity.dart';
+import 'package:circle_mart_app/domain/home/products/entity/product_entity.dart';
 
 class AddToCartUseCase {
   final CartRepository repo;

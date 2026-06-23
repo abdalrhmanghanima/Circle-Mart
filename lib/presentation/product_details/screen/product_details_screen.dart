@@ -5,12 +5,12 @@ import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
+import 'package:circle_mart_app/domain/home/products/entity/product_entity.dart';
 import 'package:circle_mart_app/presentation/cart/provider/cart_provider.dart';
 import 'package:circle_mart_app/presentation/cart/screen/cart_screen.dart';
+import 'package:circle_mart_app/presentation/components/custom_network_image/custom_network_image.dart';
 import 'package:circle_mart_app/presentation/home/shared/widgets/custom_bottom_navigation_container.dart';
-import '../../../../../domain/home/entity/product/product_entity.dart';
 import 'package:circle_mart_app/presentation/components/custom_app_bar/custom_app_bar.dart';
-import 'package:circle_mart_app/presentation/components/custom_asset_image/custom_asset_image.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -62,8 +62,8 @@ class ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CustomAssetImage(
-                assetName: widget.product.image,
+              CustomNetworkImage(
+                url: widget.product.image,
                 width: 343.w,
                 height: 234.h,
               ),
@@ -71,7 +71,7 @@ class ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
               Row(
                 children: [
                   Text(
-                    widget.product.name,
+                    widget.product.title,
                     style: AppTextStyles()
                         .normalText(fontSize: 18)
                         .textColorBold(AppColors.red),
@@ -123,7 +123,7 @@ class ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
               //   ),
               // ),
               Text(
-                widget.product.description ?? '',
+                widget.product.details,
                 textAlign: TextAlign.start,
                 style: AppTextStyles()
                     .normalText(fontSize: 12)

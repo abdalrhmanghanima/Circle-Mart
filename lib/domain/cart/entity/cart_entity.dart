@@ -1,5 +1,6 @@
 
-import '../../home/entity/product/product_entity.dart';
+
+import 'package:circle_mart_app/domain/home/products/entity/product_entity.dart';
 
 class CartEntity {
   final ProductEntity product;

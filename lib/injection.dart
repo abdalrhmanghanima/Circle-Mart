@@ -1,3 +1,4 @@
+import 'package:circle_mart_app/data/datasource/remote/dio/logging_interceptor.dart';
 import 'package:circle_mart_app/theme_provider.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -14,6 +15,8 @@ Future<void> init() async{
   getIt.registerLazySingleton(() => Dio());
   ///repositories
 
-
+  getIt.registerLazySingleton(
+        () => LoggingInterceptor(),
+  );
 
 }

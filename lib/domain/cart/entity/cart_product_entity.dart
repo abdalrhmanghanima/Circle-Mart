@@ -1,4 +1,5 @@
-import 'package:circle_mart_app/domain/home/entity/product/product_entity.dart';
+import 'package:circle_mart_app/domain/categories/entity/categories_entity.dart';
+import 'package:circle_mart_app/domain/home/products/entity/product_entity.dart';
 import 'package:hive/hive.dart';
 
 part 'cart_product_entity.g.dart';
@@ -27,7 +28,7 @@ class CartProductEntity {
   factory CartProductEntity.fromProductEntity(ProductEntity entity) {
     return CartProductEntity(
       id: entity.id,
-      name: entity.name,
+      name: entity.title,
       price: entity.price,
       image: entity.image,
     );
@@ -36,14 +37,38 @@ class CartProductEntity {
   ProductEntity toProductEntity() {
     return ProductEntity(
       id: id,
-      name: name,
+      title: name,
       image: image,
-      price: price,
       categoryId: 0,
-      subCategoryId: null,
-      priceBeforeDisc: null,
-      discount: null,
-      description: null,
+      category: const CategoryEntity(
+        id: 0,
+        title: '',
+        image: '',
+        createdAt: '',
+        subCategories: [],
+      ),
+      subCategoryId: 0,
+      subCategory: const CategoryEntity(
+        id: 0,
+        title: '',
+        image: '',
+        createdAt: '',
+        subCategories: [],
+      ),
+      details: '',
+      salesLimit: 0,
+      price: price,
+      unit: '',
+      weightUnit: 0,
+      priceWeightUnit: price,
+      isOffer: false,
+      isActive: 1,
+      offerType: null,
+      offerValue: 0,
+      offerStartDate: '',
+      offerEndDate: '',
+      oldPrice: price,
+      isFavorite: false,
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:circle_mart_app/core/app_theme/app_colors.dart';
+import 'package:circle_mart_app/core/custom_loading.dart';
 import 'package:circle_mart_app/core/dimens/dimens.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
@@ -66,8 +67,8 @@ class CartScreen extends ConsumerWidget {
           return Center(child: Text(error.toString()));
         },
         loading: () {
-          return const Center(child: CircularProgressIndicator());
-        },
+          return CustomLoading();
+          },
       ),
       bottomNavigationBar: CustomBottomNavigationContainer(
         onTap: () {},

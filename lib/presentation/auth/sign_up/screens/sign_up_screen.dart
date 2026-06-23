@@ -5,6 +5,8 @@ import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/auth/login/widgets/custom_text_form_field.dart';
+import 'package:circle_mart_app/presentation/auth/sign_up/provider/register_provider.dart';
+import 'package:circle_mart_app/presentation/auth/sign_up/provider/select_city/city_provider.dart';
 import 'package:circle_mart_app/presentation/auth/sign_up/widgets/city_bottom_sheet.dart';
 import 'package:circle_mart_app/presentation/auth/sign_up/widgets/custom_name_form_field.dart';
 import 'package:circle_mart_app/presentation/home/screens/home_screen.dart';
@@ -18,7 +20,9 @@ import '../../../components/custom_button/custom_button.dart';
 import '../provider/user_invitation/user_invitation_provider.dart';
 
 class SignUpScreen extends ConsumerStatefulWidget {
-  const SignUpScreen({super.key});
+  final String phone;
+  final String phoneCode;
+  const SignUpScreen(this.phone, this.phoneCode, {super.key});
 
   @override
   ConsumerState<SignUpScreen> createState() => _SignUpScreenState();
@@ -44,6 +48,8 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == "ar";
     final isInvited = ref.watch(isInvitedProvider);
+    final registerState = ref.watch(registerProvider);
+    final selectedCity = ref.watch(selectedCityProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
@@ -181,13 +187,10 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       child: SvgPicture.asset(AppIcons.city),
                     ),
                     onTap: () async {
-                      final city = await showModalBottomSheet<String>(
-                        context: context,
-                        builder: (_) => const CityBottomSheet(),
-                      );
-
+                      final city = await showCityBottomSheet(context);
                       if (city != null) {
-                        cityController.text = city;
+                        ref.read(selectedCityProvider.notifier).state = city;
+                        cityController.text = city.title;
                       }
                     },
                   ),
@@ -201,7 +204,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                           width: 25.w,
                           height: 25.h,
                           decoration: BoxDecoration(
-                            color: isInvited ? AppColors.red : Colors.white,
+                            color: isInvited ? AppColors.red : AppColors.white,
                             border: Border.all(color: AppColors.gray),
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -249,10 +252,21 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: CustomButton(
+          child:
+          registerState.isLoading?
+              CircularProgressIndicator()
+              :
+          CustomButton(
             title: AppTranslate.confirm.tr(),
             onTap: () {
               if (formKey.currentState!.validate()) {
+                ref.read(registerProvider.notifier).register(
+                    firstName: fNameController.text,
+                    lastName: lNameController.text,
+                    phoneCode: widget.phoneCode,
+                    phone: widget.phone,
+                    cityId: selectedCity!.id
+                );
                 NavigatorHandler.push(HomeScreen());
               }
             },

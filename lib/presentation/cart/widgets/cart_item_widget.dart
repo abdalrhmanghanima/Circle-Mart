@@ -3,10 +3,10 @@ import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/domain/cart/entity/cart_entity.dart';
 import 'package:circle_mart_app/presentation/cart/provider/cart_provider.dart';
+import 'package:circle_mart_app/presentation/components/custom_network_image/custom_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:circle_mart_app/presentation/components/custom_asset_image/custom_asset_image.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:circle_mart_app/core/app_theme/text_styles.dart';
@@ -39,8 +39,8 @@ class CartItemWidget extends ConsumerWidget {
           children: [
             Row(
               children: [
-                CustomAssetImage(
-                  assetName: product.image,
+                CustomNetworkImage(
+                  url: product.image,
                   width: 100.w,
                   height: 67.h,
                 ),
@@ -49,7 +49,7 @@ class CartItemWidget extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      product.name,
+                      product.title,
                       style: AppTextStyles().normalText().textColorBold(
                         AppColors.black,
                       ),

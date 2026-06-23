@@ -9,7 +9,7 @@ import 'package:circle_mart_app/domain/cart/use_case/add_to_cart_use_case.dart';
 import 'package:circle_mart_app/domain/cart/use_case/decrease_quantity_use_case.dart';
 import 'package:circle_mart_app/domain/cart/use_case/get_cart_use_case.dart';
 import 'package:circle_mart_app/domain/cart/use_case/remove_from_cart_use_case.dart';
-import 'package:circle_mart_app/domain/home/entity/product/product_entity.dart';
+import 'package:circle_mart_app/domain/home/products/entity/product_entity.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive/hive.dart';
 

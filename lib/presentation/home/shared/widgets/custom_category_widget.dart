@@ -3,7 +3,7 @@ import 'package:circle_mart_app/core/app_theme/text_styles.dart';
 import 'package:circle_mart_app/core/dimens/dimens.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/domain/categories/entity/categories_entity.dart';
-import 'package:circle_mart_app/presentation/components/custom_asset_image/custom_asset_image.dart';
+import 'package:circle_mart_app/presentation/components/custom_network_image/custom_network_image.dart';
 import 'package:flutter/material.dart';
 
 class CustomCategoryWidget extends StatelessWidget {
@@ -44,7 +44,7 @@ class CustomCategoryWidget extends StatelessWidget {
         height: 110.h,
         width: Dimens.width,
         decoration: BoxDecoration(
-          color: containerColor ?? Colors.white,
+          color: containerColor ?? AppColors.white,
           borderRadius: BorderRadius.circular(8.r),
           border: border,
         ),
@@ -58,8 +58,8 @@ class CustomCategoryWidget extends StatelessWidget {
                   borderRadius: BorderRadius.vertical(top: Radius.circular(8.r)),
                 ),
                 child: Center(
-                  child: CustomAssetImage(
-                    assetName: category.image,
+                  child: CustomNetworkImage(
+                    url: category.image,
                     boxFit: BoxFit.contain,
                     width: imageWidth ?? 48.w,
                     height: imageHeight ?? 48.w,
