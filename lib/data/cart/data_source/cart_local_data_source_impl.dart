@@ -34,7 +34,18 @@ class CartLocalDataSourceImpl implements CartLocalDataSource {
       await cartBox.delete(productId);
     });
   }
+  @override
+  Future<void> increaseQuantity(int productId) async {
+    final item = cartBox.get(productId);
 
+    if (item == null) return;
+
+    final updatedItem = item.copyWith(
+      quantity: item.quantity + 1,
+    );
+
+    await cartBox.put(productId, updatedItem);
+  }
   @override
   Future<void> decreaseQuantity(int productId) async {
     await _lock.synchronized(() async {
@@ -47,6 +58,12 @@ class CartLocalDataSourceImpl implements CartLocalDataSource {
 
         await cartBox.put(productId, updatedItem);
       }
+    });
+  }
+  @override
+  Future<void> clearCart() {
+    return _lock.synchronized(() async {
+      await cartBox.clear();
     });
   }
 

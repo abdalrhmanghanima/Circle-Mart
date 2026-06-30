@@ -1,13 +1,11 @@
 import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:circle_mart_app/core/app_theme/text_styles.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
-import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
-import 'package:circle_mart_app/presentation/auth/login/provider/login_provider.dart';
 import 'package:circle_mart_app/presentation/auth/login/widgets/custom_text_form_field.dart';
 import 'package:circle_mart_app/presentation/auth/login/widgets/otp_bottom_sheet.dart';
-import 'package:circle_mart_app/presentation/auth/sign_up/screens/sign_up_screen.dart';
+import 'package:circle_mart_app/presentation/auth/otp/otp_provider.dart';
 import 'package:circle_mart_app/presentation/components/custom_button/custom_button.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -98,64 +96,67 @@ class _LogInScreenState extends ConsumerState<LogInScreen> {
                   ),
                 ),
                 SizedBox(height: 16.h),
-                CustomTextFormField(
-                  controller: phoneController,
-                  readOnly: false,
-                  hintText: (AppTranslate.phoneNumber).tr(),
-                  textAlign: TextAlign.start,
-                  prefixIcon: Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      start: 15,
-                      top: 10,
-                      bottom: 10,
-                      end: 8,
-                    ),
-                    child: SvgPicture.asset(AppIcons.phone),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return (AppTranslate.phoneRequired).tr();
-                    }
-
-                    if (!RegExp(r'^\d+$').hasMatch(value)) {
-                      return (AppTranslate.phoneNumbersOnly).tr();
-                    }
-
-                    if (value.length < 10) {
-                      return (AppTranslate.invalidPhone).tr();
-                    }
-
-                    return null;
-                  },
+            CustomTextFormField(
+              controller: phoneController,
+              hintText: (AppTranslate.phoneNumber).tr(),
+              textAlign: TextAlign.start,
+              keyboardType: TextInputType.phone,
+              prefixIcon: Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  start: 15,
+                  top: 10,
+                  bottom: 10,
+                  end: 8,
                 ),
+                child: SvgPicture.asset(AppIcons.phone),
+              ),
+              validator: (value) {
+                final phone = value?.trim() ?? '';
+
+                if (phone.isEmpty) {
+                  return (AppTranslate.phoneRequired).tr();
+                }
+
+                if (!RegExp(r'^\d+$').hasMatch(phone)) {
+                  return (AppTranslate.phoneNumbersOnly).tr();
+                }
+
+                if (phone.length != 11) {
+                  return (AppTranslate.invalidPhone).tr();
+                }
+                return null;
+              },
+            ),
                 SizedBox(height: 24.h),
                 CustomButton(
                   onTap: () async {
                     if (!formKey.currentState!.validate()) return;
 
-                    await ref
-                        .read(loginProvider.notifier)
-                        .login(phone: phoneController.text);
+                    final localPhone = phoneController.text.trim();
 
-                    final loginState = ref.read(loginProvider);
+                    try {
+                      await ref
+                          .read(otpNotifierProvider.notifier)
+                          .sendOtp(phone: localPhone);
 
-                    loginState.whenOrNull(
-                      data: (data) {
-                        if (data?.code == 422) {
-                          NavigatorHandler.push(
-                            SignUpScreen(
-                              phoneController.text,
-                              '+20',
-                            ),
-                          );
-                        } else {
-                          showOtpBottomSheet(context, phone: phoneController.text,);
-                        }
-                      },
-                    );
+                      if (!context.mounted) return;
+
+                      showOtpBottomSheet(
+                        context,
+                        phone: localPhone,
+                      );
+                    } catch (e) {
+                      if (!context.mounted) return;
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(e.toString()),
+                        ),
+                      );
+                    }
                   },
                   bg: AppColors.red,
-                  title: (AppTranslate.login).tr(),
+                  title: AppTranslate.login.tr(),
                 ),
               ],
             ),

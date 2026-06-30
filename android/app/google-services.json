@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "223640068130",
+    "project_id": "circle-mart-app",
+    "storage_bucket": "circle-mart-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:223640068130:android:341ae8b3df21a220766a7b",
+        "android_client_info": {
+          "package_name": "com.example.circle_mart_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7v79KpvwEW1y3D-FIiloF2rOtCVQN8ts"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

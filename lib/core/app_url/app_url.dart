@@ -9,5 +9,7 @@ class AppUrls{
   static const String slider = "user/home/slider";
   static const String products = "user/home/products";
   static const String latestProducts = "user/home/latestProducts";
+  static const String storeOrder = "user/orders";
+  static const String getOrder = "user/orders";
 
 }

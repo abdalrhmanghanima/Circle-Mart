@@ -35,54 +35,61 @@ class CustomBottomNavigationContainer extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Text(
-              AppTranslate.total.tr(),
-              style: AppTextStyles().normalText(),
-            ),
-            SizedBox(width: 4.w),
-            Text(
-              totalPrice,
-              style: AppTextStyles()
-                  .normalText(fontSize: 18)
-                  .textColorBold(AppColors.black),
-            ),
-            SizedBox(width: 4.w),
-            Text(AppTranslate.egp, style: AppTextStyles().normalText()),
-            Spacer(),
             Expanded(
+              child: Row(
+                children: [
+                  Text(
+                    AppTranslate.total.tr(),
+                    style: AppTextStyles().normalText(),
+                  ),
+                  SizedBox(width: 4.w),
+                  Text(
+                    totalPrice,
+                    style: AppTextStyles()
+                        .normalText(fontSize: 18)
+                        .textColorBold(AppColors.black),
+                  ),
+                  SizedBox(width: 4.w),
+                  Text(
+                    AppTranslate.egp.tr(),
+                    style: AppTextStyles().normalText(),
+                  ),
+                ],
+              ),
+            ),
+
+            SizedBox(width: 16.w),
+
+            SizedBox(
+              width: 120.w,
+              height: 45.h,
               child: InkWell(
+                borderRadius: BorderRadius.circular(12),
                 onTap: onTap,
                 child: Container(
-                  height: 45.h,
                   decoration: BoxDecoration(
                     color: AppColors.red,
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Padding(
-                    padding: EdgeInsetsDirectional.only(start: 24.w,end: 10.w),
-                    child: Row(
-                      children: [
-                        if (assetName != null) ...[
-                          CustomSvgIcon(
-                            assetName: assetName!,
-                            width: 20.w,
-                            height: 20.w,
-                          ),
-                          SizedBox(width: 8.w),
-                        ],
-                        Expanded(
-                          child: Text(
-                            text,
-                            style: AppTextStyles()
-                                .normalText(fontSize: 14.sp)
-                                .textColorNormal(AppColors.white),
-                            textAlign: TextAlign.center,
-                          ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      if (assetName != null) ...[
+                        CustomSvgIcon(
+                          assetName: assetName!,
+                          width: 20.w,
+                          height: 20.w,
                         ),
+                        SizedBox(width: 8.w),
                       ],
-                    ),
+                      Text(
+                        text,
+                        style: AppTextStyles()
+                            .normalText(fontSize: 14.sp)
+                            .textColorNormal(AppColors.white),
+                      ),
+                    ],
                   ),
                 ),
               ),

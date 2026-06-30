@@ -1,9 +1,12 @@
+import 'package:circle_mart_app/core/constants/pref_keys.dart';
 import 'package:circle_mart_app/core/dimens/dimens.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
+import 'package:circle_mart_app/core/helpers/pref_helper.dart';
 import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/auth/login/screens/login_screen.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
+import 'package:circle_mart_app/presentation/home/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -22,9 +25,14 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> _initialize() async {
+    final token = PrefHelper.getString(PrefKeys.token);
     await Future.delayed(const Duration(seconds: 3));
     if (!mounted) return;
-    NavigatorHandler.pushReplacement(LogInScreen());
+    if (token != null && token.isNotEmpty) {
+      NavigatorHandler.pushReplacement(HomeScreen());
+    } else {
+      NavigatorHandler.pushReplacement(LogInScreen());
+    }
   }
 
   @override

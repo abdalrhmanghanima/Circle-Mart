@@ -5,4 +5,6 @@ abstract class CartRepository {
   Future<void> addToCart(ProductEntity product, {int quantity = 1});
   Future<void> removeFromCart(int productId);
   Future<void> decreaseQuantity(int productId);
+  Future<void> increaseQuantity(int productId);
+  Future<void> clearCart();
 }

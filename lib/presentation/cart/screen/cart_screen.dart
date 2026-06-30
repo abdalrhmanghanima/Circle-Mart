@@ -2,9 +2,12 @@ import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:circle_mart_app/core/custom_loading.dart';
 import 'package:circle_mart_app/core/dimens/dimens.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
+import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/cart/provider/cart_provider.dart';
+import 'package:circle_mart_app/presentation/cart/provider/cart_total_provider.dart';
+import 'package:circle_mart_app/presentation/location/screens/payment_delivery_screen.dart';
 import 'package:circle_mart_app/presentation/cart/widgets/cart_item_widget.dart';
 import 'package:circle_mart_app/presentation/components/custom_app_bar/custom_app_bar.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
@@ -20,6 +23,7 @@ class CartScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isArabic = context.locale.languageCode == "ar";
     final castState = ref.watch(cartProvider);
+    final totalPrice = ref.watch(cartTotalProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
@@ -70,10 +74,25 @@ class CartScreen extends ConsumerWidget {
           return CustomLoading();
           },
       ),
-      bottomNavigationBar: CustomBottomNavigationContainer(
-        onTap: () {},
-        text: AppTranslate.orderNow.tr(),
-        totalPrice: '800',
+      bottomNavigationBar: castState.when(
+        data: (data) {
+          return CustomBottomNavigationContainer(
+            onTap: () {
+              if(data.isEmpty){
+                return;
+              }
+              NavigatorHandler.push(PaymentDeliveryScreen());
+            },
+            text: AppTranslate.orderNow.tr(),
+            totalPrice: '$totalPrice',
+          );
+      },
+        error: (error, stack) {
+          return Center(child: Text(error.toString()));
+        },
+        loading: () {
+          return CustomLoading();
+        },
       ),
     );
   }

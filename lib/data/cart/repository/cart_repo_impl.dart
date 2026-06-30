@@ -38,10 +38,18 @@ class CartRepositoryImpl implements CartRepository {
   Future<void> removeFromCart(int productId) async {
     await localDataSource.removeFromCart(productId);
   }
+  @override
+  Future<void> increaseQuantity(int productId) async{
+    await localDataSource.increaseQuantity(productId);
+  }
 
   @override
   Future<void> decreaseQuantity(int productId) async {
     await localDataSource.decreaseQuantity(productId);
+  }
+  @override
+  Future<void> clearCart() async{
+    await localDataSource.clearCart();
   }
 
 }

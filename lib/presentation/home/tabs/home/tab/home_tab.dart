@@ -26,6 +26,7 @@ import 'package:circle_mart_app/presentation/products/screens/products_screen.da
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 class HomeTab extends ConsumerStatefulWidget {
   const HomeTab({super.key});
 
@@ -37,7 +38,7 @@ class HomeTabState extends ConsumerState<HomeTab> {
   final TextEditingController searchController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    final selectedCity= ref.watch(selectedCityProvider);
+    final selectedCity = ref.watch(selectedCityProvider);
     final categoriesState = ref.watch(getCategoriesProvider);
     final sliderState = ref.watch(sliderProvider);
     final latestProductsState = ref.watch(latestProductsProvider);
@@ -53,47 +54,53 @@ class HomeTabState extends ConsumerState<HomeTab> {
                 padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 16.h),
                 child: Row(
                   children: [
-                    InkWell(
-                      onTap: () async {
-                        final city = await showCityBottomSheet(context);
-                        if (city != null) {
-                          ref.read(selectedCityProvider.notifier).state= city;
-                        }
-                      },
-                      child: Container(
-                        width: 111.w,
-                        height: 54.h,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          color: AppColors.red,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            CustomSvgIcon(
-                              assetName: AppIcons.pin,
-                              width: 16.w,
-                              height: 16.w,
-                            ),
-                            Text(
-                              selectedCity == null ?
-                                  AppTranslate.selectTheCity.tr():
-                              selectedCity.title,
-                              style: AppTextStyles()
-                                  .normalText()
-                                  .textColorNormal(AppColors.white),
-                            ),
-                            CustomSvgIcon(
-                              assetName: AppIcons.arrowDownWhite,
-                              width: 12.w,
-                              height: 12.w,
-                            ),
-                          ],
+                    Expanded(
+                      flex: 2,
+                      child: InkWell(
+                        onTap: () async {
+                          final city = await showCityBottomSheet(context);
+                          if (city != null) {
+                            ref.read(selectedCityProvider.notifier).state =
+                                city;
+                          }
+                        },
+                        child: Container(
+                          height: 54.h,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            color: AppColors.red,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              CustomSvgIcon(
+                                assetName: AppIcons.pin,
+                                width: 16.w,
+                                height: 16.w,
+                              ),
+                              Text(
+                                selectedCity == null
+                                    ? AppTranslate.selectTheCity.tr()
+                                    : selectedCity.title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTextStyles()
+                                    .normalText(fontSize: 12.sp)
+                                    .textColorNormal(AppColors.white),
+                              ),
+                              CustomSvgIcon(
+                                assetName: AppIcons.arrowDownWhite,
+                                width: 12.w,
+                                height: 12.w,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                     SizedBox(width: 10.w),
                     Expanded(
+                      flex: 4,
                       child: CustomTextFormField(
                         onChange: (value) {},
                         controller: searchController,
@@ -113,27 +120,26 @@ class HomeTabState extends ConsumerState<HomeTab> {
                 ),
               ),
               sliderState.when(
-                  data: (data) {
-                    return CarouselSlider(
-                      options: CarouselOptions(
-                        height: 172.h,
-                        enlargeCenterPage: true,
-                        viewportFraction: 0.84,
-                        autoPlay: true,
-                      ),
-                      items: data.map((slider) {
-                        return ClipRRect(
-                          borderRadius: BorderRadius.circular(16.r),
-                          child: CustomNetworkImage(
-                            url:
-                            slider.image,
-                            boxFit: BoxFit.cover,
-                            width: Dimens.width,
-                          ),
-                        );
-                      }).toList(),
-                    );
-                  },
+                data: (data) {
+                  return CarouselSlider(
+                    options: CarouselOptions(
+                      height: 172.h,
+                      enlargeCenterPage: true,
+                      viewportFraction: 0.84,
+                      autoPlay: true,
+                    ),
+                    items: data.map((slider) {
+                      return ClipRRect(
+                        borderRadius: BorderRadius.circular(16.r),
+                        child: CustomNetworkImage(
+                          url: slider.image,
+                          boxFit: BoxFit.cover,
+                          width: Dimens.width,
+                        ),
+                      );
+                    }).toList(),
+                  );
+                },
                 error: (error, stack) {
                   return Center(child: Text(error.toString()));
                 },
@@ -157,49 +163,49 @@ class HomeTabState extends ConsumerState<HomeTab> {
                   top: 12.h,
                   bottom: 16.h,
                 ),
-                child:
-                categoriesState.when(data: (data) {
-                  return GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: data.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 4,
-                      crossAxisSpacing: 5.w,
-                      mainAxisSpacing: 4.h,
-                      mainAxisExtent: 142.h,
-                    ),
-                    itemBuilder: (context, index) {
-                      final categoryId = data[index].id;
-                      final category = data.firstWhere(
-                            (e) => e.id == categoryId,
-                      );
-                      final items = data[index];
-                      return CustomCategoryWidget(
-                        margin: EdgeInsets.all(0),
-                        border: null,
-                        textColor: AppColors.white,
-                        imageColor: AppColors.backgroundGray,
-                        imageHeight: 64.w,
-                        imageWidth: 64.w,
-                        category: items,
-                        onTap: () {
-                          ref.read(selectedCategoryProvider.notifier).state =
-                              category;
-                          ref
-                              .read(selectedSubCategoryProvider.notifier)
-                              .state = items.subCategories.isNotEmpty
-                              ? items.subCategories.first
-                              : null;
-                          NavigatorHandler.push(ProductsScreen());
-                        },
-                      );
-                    },
-                  );
-                },
+                child: categoriesState.when(
+                  data: (data) {
+                    return GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: data.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 4,
+                        crossAxisSpacing: 5.w,
+                        mainAxisSpacing: 4.h,
+                        mainAxisExtent: 142.h,
+                      ),
+                      itemBuilder: (context, index) {
+                        final categoryId = data[index].id;
+                        final category = data.firstWhere(
+                          (e) => e.id == categoryId,
+                        );
+                        final items = data[index];
+                        return CustomCategoryWidget(
+                          margin: EdgeInsets.all(0),
+                          border: null,
+                          textColor: AppColors.white,
+                          imageColor: AppColors.backgroundGray,
+                          imageHeight: 64.w,
+                          imageWidth: 64.w,
+                          category: items,
+                          onTap: () {
+                            ref.read(selectedCategoryProvider.notifier).state =
+                                category;
+                            ref
+                                .read(selectedSubCategoryProvider.notifier)
+                                .state = items.subCategories.isNotEmpty
+                                ? items.subCategories.first
+                                : null;
+                            NavigatorHandler.push(ProductsScreen());
+                          },
+                        );
+                      },
+                    );
+                  },
                   error: (error, stack) {
-                  return Center(child: Text(error.toString()));
-                },
+                    return Center(child: Text(error.toString()));
+                  },
                   loading: () {
                     return CustomLoading();
                   },
@@ -210,33 +216,35 @@ class HomeTabState extends ConsumerState<HomeTab> {
                 onTap: () {},
               ),
 
-              latestProductsState.when(data: (data) {
-                return Padding(
-                  padding: EdgeInsetsDirectional.only(
-                    start: 16.w,
-                    end: 16.w,
-                    top: 12.h,
-                    bottom: 16.h,
-                  ),
-                  child: GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: data.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: 8.w,
-                      mainAxisSpacing: 12.h,
-                      childAspectRatio: 0.87.h,
+              latestProductsState.when(
+                data: (data) {
+                  return Padding(
+                    padding: EdgeInsetsDirectional.only(
+                      start: 16.w,
+                      end: 16.w,
+                      top: 12.h,
+                      bottom: 16.h,
                     ),
-                    itemBuilder: (context, index) {
-                      final product = data[index];
-                      return CustomProductCard(product: product);
-                    },
-                  ),
-                );
-              }, error: (error, stack) {
-                return Center(child: Text(error.toString()));
-              },
+                    child: GridView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: data.length,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 8.w,
+                        mainAxisSpacing: 12.h,
+                        childAspectRatio: 0.87.h,
+                      ),
+                      itemBuilder: (context, index) {
+                        final product = data[index];
+                        return CustomProductCard(product: product);
+                      },
+                    ),
+                  );
+                },
+                error: (error, stack) {
+                  return Center(child: Text(error.toString()));
+                },
                 loading: () {
                   return CustomLoading();
                 },

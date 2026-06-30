@@ -99,7 +99,6 @@ class CategoriesTabState extends ConsumerState<CategoriesTab> {
                         },
                         child: Container(
                           width: Dimens.width,
-                          height: 42.h,
                           margin: EdgeInsetsDirectional.only(
                             start: 16.w,
                             end: 16.w,

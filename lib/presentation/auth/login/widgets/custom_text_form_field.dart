@@ -1,4 +1,5 @@
 import 'package:circle_mart_app/core/app_theme/app_colors.dart';
+import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextFormField extends StatelessWidget {
@@ -37,43 +38,43 @@ class CustomTextFormField extends StatelessWidget {
       keyboardType: keyboardType,
       style: TextStyle(
         color: AppColors.black,
-        fontSize: 18,
+        fontSize: 18.sp,
         fontWeight: FontWeight.w600
       ),
       decoration: InputDecoration(
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
           borderSide: BorderSide(color: AppColors.lightGray),
         ),
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(color: AppColors.lightGray),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
         ),
         focusedBorder: OutlineInputBorder(
           borderSide: BorderSide(color: AppColors.lightGray),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
         ),
         errorBorder: OutlineInputBorder(
           borderSide: BorderSide(color: AppColors.red),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderSide: BorderSide(color: AppColors.red),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(12.r),
         ),
         errorStyle: const TextStyle(color: AppColors.red),
         hintText: hintText,
-          helperText: ' ',
+          helperText: null,
         hintStyle: TextStyle(
-          color:hintColor?? AppColors.black,
-          fontSize: 16,
+          color: hintColor?? AppColors.black,
+          fontSize: 16.sp,
           fontWeight: FontWeight.w600
         ),
         suffixIcon: suffixIcon,
         prefixIcon: prefixIcon,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 21,
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: 16.w,
+          vertical: 21.h,
         )
       ),
     );

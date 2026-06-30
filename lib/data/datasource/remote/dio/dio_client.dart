@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:circle_mart_app/core/app_url/app_url.dart';
+import 'package:circle_mart_app/core/constants/pref_keys.dart';
+import 'package:circle_mart_app/core/helpers/pref_helper.dart';
 import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 
@@ -30,27 +32,30 @@ class DioClient {
     dio.interceptors.add(loggingInterceptor);
   }
 
-  Future<Response> get(String uri,
-      {Map<String, dynamic>? queryParameters, CancelToken? cancelToken}) async {
+  Future<Response> get(
+      String uri, {
+        Map<String, dynamic>? queryParameters,
+        CancelToken? cancelToken,
+      }) async {
     try {
-      Preferences preferences = Preferences();
-      /*var model = preferences.getUserData();
+      final token = PrefHelper.getString(PrefKeys.token);
 
-      if(model!=null){
-        print('AuthToken=>>>${model.auth}');
-        dio.options.headers['Authorization'] =model.auth;
+      if (token != null && token.isNotEmpty) {
+        dio.options.headers['Authorization'] = 'Bearer $token';
+      } else {
+        dio.options.headers.remove('Authorization');
+      }
 
-      }*/
-
-      var response = await dio.get(
+      final response = await dio.get(
         uri,
         queryParameters: queryParameters,
-        cancelToken:  cancelToken
+        cancelToken: cancelToken,
       );
+
       return response;
     } on SocketException catch (e) {
       throw SocketException(e.toString());
-    } on FormatException catch (_) {
+    } on FormatException {
       throw const FormatException("Unable to process the data");
     } catch (e) {
       rethrow;
@@ -70,22 +75,33 @@ class DioClient {
     }
   }
 
-  Future<Response> post(String uri,
-      {FormData? formData,
-      Map<String, dynamic>? queryParameters,
-      CancelToken? cancelToken}) async {
+  Future<Response> post(
+      String uri, {
+        dynamic data,
+        FormData? formData,
+        Map<String, dynamic>? queryParameters,
+        CancelToken? cancelToken,
+      }) async {
     try {
       /*Preferences preferences = Preferences();
-      var model = preferences.getUserData();
-      if(model!=null){
-        dio.options.headers['Authorization'] =model.auth;
+    var model = preferences.getUserData();
+    if (model != null) {
+      dio.options.headers['Authorization'] = model.auth;
+    }*/
+      final token = PrefHelper.getString(PrefKeys.token);
 
-      }*/
-      var data = queryParameters ?? {};
-      var response =
-          await dio.post(uri, data: formData ?? FormData.fromMap(data),cancelToken: cancelToken);
+      if (token != null && token.isNotEmpty) {
+        dio.options.headers['Authorization'] = 'Bearer $token';
+      }
+
+      final response = await dio.post(
+        uri,
+        data: formData ?? data ?? queryParameters,
+        cancelToken: cancelToken,
+      );
+
       return response;
-    } on FormatException catch (_) {
+    } on FormatException {
       throw const FormatException("Unable to process the data");
     } catch (e) {
       rethrow;

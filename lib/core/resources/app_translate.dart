@@ -64,4 +64,23 @@ class AppTranslate {
   static const orderNow = 'order_now';
   static const notifications = 'notifications';
   static const selectTheCity = 'select_the_city';
+  static const paymentAndDelivery = 'payment_and_delivery';
+  static const paymentMethod = 'payment_method';
+  static const cash = 'cash';
+  static const visa = 'visa';
+  static const mastercard = 'master_card';
+  static const applePay = 'apple_pay';
+  static const deliveryAddress = 'delivery_address';
+  static const notes = 'notes';
+  static const location = 'location';
+  static const receipt = 'receipt';
+  static const selectPayMethod = 'please_select_payment_method';
+  static const selectDeliveryAddress = 'please_select_delivery_address';
+  static const branch = 'branch';
+  static const delivery = 'delivery';
+  static const sendOrder = 'send_order';
+  static const orderSentSuccessfully = "orderSentSuccessfully";
+  static const orderDetails = "order_details";
+  static const cancel = "cancel";
+  static const edit = "edit";
 }

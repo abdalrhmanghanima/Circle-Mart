@@ -5,8 +5,10 @@ class AppColors{
   static const Color grayLight = Color(0XFFEEEEEE);
   static const Color gray= Color(0XFF777777);
   static const Color lightGray= Color(0XFFEEEEEE);
+  static const Color borderGray = Color(0xFFDADADA);
   static const Color red= Color(0XFFDF1C26);
   static const Color lightRed = Color(0X0DDF1C26);
+  static const Color darkRed = Color(0xFFDF1C26);
   static const Color offWhite= Color(0XFFF6F6F6);
   static const Color white= Color(0xFFFFFFFF);
   static const Color darkGray = Color(0xFF707070);
@@ -14,4 +16,5 @@ class AppColors{
   static const Color inputHint = Color(0xffAAAAAA);
   static const Color inputStroke = Color(0xffE9E9E9);
   static const Color inputBg = Color(0xffF8F8F8);
+  static const Color borderGrayLight = Color(0xffE4D9C4);
 }

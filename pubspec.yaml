@@ -29,6 +29,11 @@ dependencies:
   dotted_border: ^2.1.0
   logger: ^2.4.0
   cached_network_image: ^3.4.1
+  firebase_core: ^4.11.0
+  firebase_auth: ^6.5.4
+  geocoding: ^3.0.0
+  geolocator: ^14.0.0
+  google_maps_flutter: ^2.14.2
 
 dev_dependencies:
   flutter_test:
@@ -50,6 +55,7 @@ flutter:
     - assets/images/
     - assets/icons/
     - assets/languages/
+    - assets/gifs/
 
   fonts:
     - family: font_regular

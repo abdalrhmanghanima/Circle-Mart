@@ -31,7 +31,6 @@ class CartItemWidget extends ConsumerWidget {
           ..lineTo(size.width, size.height);
       },
       child: Container(
-        height: 148.h,
         width: Dimens.width,
         decoration: BoxDecoration(color: AppColors.primary),
         child: Column(
@@ -190,7 +189,7 @@ class CartItemWidget extends ConsumerWidget {
                           ),
                           SizedBox(width: 4.w),
                           Text(
-                            AppTranslate.egp,
+                            AppTranslate.egp.tr(),
                             style: AppTextStyles()
                                 .normalText(fontSize: 12.sp)
                                 .textColorNormal(AppColors.red),

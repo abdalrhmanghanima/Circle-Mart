@@ -5,6 +5,7 @@ import 'package:circle_mart_app/data/auth/model/login_model.dart';
 import 'package:circle_mart_app/data/auth/model/register_model.dart';
 import 'package:circle_mart_app/data/datasource/remote/dio/dio_client.dart';
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final DioClient dioClient;
@@ -19,7 +20,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required int cityId,
     String? invitationCode,
     String? imagePath,
-  }) async {
+  })async {
     final formData = FormData.fromMap({
       'first_name': firstName,
       'last_name': lastName,
@@ -41,17 +42,54 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String phone,
   }) async {
     try {
+      final formattedPhone =
+      phone.startsWith('0') ? phone.substring(1) : phone;
+
       final formData = FormData.fromMap({
         'phone_code': phoneCode,
-        'phone': phone,
+        'phone': formattedPhone,
       });
-      final response = await dioClient.post(AppUrls.login, formData: formData);
-      final login = LoginModel.fromJson(response.data);
-        return login;
 
+      final response = await dioClient.post(
+        AppUrls.login,
+        formData: formData,
+      );
+
+      return LoginModel.fromJson(response.data);
     } on DioException catch (e) {
       throw Exception(e.toString());
     }
+  }
+  @override
+  Future<void> sendOtp({
+    required String phone,
+    required void Function(String verificationId) onCodeSent,
+  }) async {
+    final firebasePhone =
+        "+20${phone.startsWith('0') ? phone.substring(1) : phone}";
+    await FirebaseAuth.instance.verifyPhoneNumber(
+      phoneNumber: firebasePhone,
+      verificationCompleted: (_) {},
+      verificationFailed: (e) {
+        throw Exception(e.message);
+      },
+      codeSent: (verificationId, resendToken) {
+        onCodeSent(verificationId);
+      },
+      codeAutoRetrievalTimeout: (_) {},
+    );
+  }
+  @override
+  Future<void> verifyOtp({
+    required String verificationId,
+    required String code,
+  }) async {
+    final credential = PhoneAuthProvider.credential(
+      verificationId: verificationId,
+      smsCode: code,
+    );
+
+    await FirebaseAuth.instance.signInWithCredential(credential);
   }
   @override
   Future<CitiesResponseModel> getCities() async{

@@ -141,7 +141,7 @@ class HomeAppBarWidget extends ConsumerWidget implements PreferredSizeWidget {
                                 child: Text(
                                   data.length.toString(),
                                   style: AppTextStyles()
-                                      .normalText(fontSize: 10)
+                                      .normalText(fontSize: 10.sp)
                                       .textColorNormal(AppColors.white),
                                 ),
                               ),

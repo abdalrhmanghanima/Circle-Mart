@@ -40,6 +40,8 @@ class AppIcons{
   static const String cart = "assets/icons/cart.svg";
   static const String notification = "assets/icons/notification.svg";
   static const String pin = "assets/icons/pin.svg";
+  static const String pinRed = "assets/icons/pin_red.svg";
+  static const String wallet = "assets/icons/wallet.svg";
   static const String search = "assets/icons/search.svg";
   static const String arrowLeftRed = "assets/icons/arrow_left_red.svg";
   static const String addToCart = "assets/icons/add_cart.svg";
@@ -51,4 +53,16 @@ class AppIcons{
   static const String delete = "assets/icons/delete.svg";
   static const String cartRed = "assets/icons/cart_red.svg";
   static const String splashBanner = "assets/icons/splash_banner.svg";
+  static const String cash = "assets/icons/cash.svg";
+  static const String visa = "assets/icons/visa.svg";
+  static const String master = "assets/icons/master.svg";
+  static const String apple = "assets/icons/apple.svg";
+  static const String mapWhite = "assets/icons/map_white.svg";
+  static const String mapRounded = "assets/icons/map_rounded.svg";
+  static const String blackPin = "assets/icons/black_pin.svg";
+  static const String clock = "assets/icons/clock.svg";
+  static const String date = "assets/icons/date.svg";
+  static const String code = "assets/icons/code.svg";
+  static const String editOrder = "assets/icons/edit_order.svg";
+  static const String cancelBlack = "assets/icons/cancel_black.svg";
 }

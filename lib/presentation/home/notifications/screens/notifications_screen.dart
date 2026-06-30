@@ -35,7 +35,6 @@ class NotificationsScreen extends ConsumerWidget {
                 itemCount: 3,
                   itemBuilder: (context, index) {
                     return Container(
-                      height: 95.h,
                       margin: EdgeInsets.only(bottom: 16.h),
                       decoration: BoxDecoration(
                           border: Border(

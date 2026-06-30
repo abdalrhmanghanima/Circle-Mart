@@ -9,15 +9,20 @@ class LoginNotifier extends AsyncNotifier<LoginEntity?> {
     return null;
   }
 
-  Future<void> login({required String phone}) async {
+  Future<bool> login({required String phone}) async {
     try {
       state = const AsyncLoading();
-      final result = await ref
-          .read(loginUseCaseProvider)
-          .call(phoneCode: '+20', phone: phone);
+
+      final result = await ref.read(loginUseCaseProvider)(
+        phoneCode: '+20',
+        phone: phone,
+      );
+
       state = AsyncData(result);
+      return result.code==200|| result.code==201;
     } catch (e, stack) {
       state = AsyncError(e, stack);
+      rethrow;
     }
   }
 }

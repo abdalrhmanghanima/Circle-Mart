@@ -1,0 +1,31 @@
+import 'package:circle_mart_app/core/app_url/app_url.dart';
+import 'package:circle_mart_app/data/datasource/remote/dio/dio_client.dart';
+import 'package:circle_mart_app/data/orders/data_source/orders_remote_data_source.dart';
+import 'package:circle_mart_app/data/orders/models/create_order_model.dart';
+import 'package:circle_mart_app/data/orders/models/get_orders/get_order_response_model.dart';
+import 'package:circle_mart_app/data/orders/models/order_response_model.dart';
+import 'package:flutter/cupertino.dart';
+
+class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
+  final DioClient dioClient;
+  OrderRemoteDataSourceImpl(this.dioClient);
+  @override
+  Future<OrderResponseModel> storeOrder(
+    CreateOrderModel createOrderModel,
+  ) async {
+    final response = await dioClient.post(
+      AppUrls.storeOrder,
+      data: createOrderModel.toJson(),
+    );
+    debugPrint(response.data.toString());
+    return OrderResponseModel.fromJson(response.data);
+  }
+  @override
+  Future<GetOrdersResponseModel> getOrders({required String type}) async{
+    final response = await dioClient.get(AppUrls.getOrder,queryParameters: {
+      "type":type,
+    },
+    );
+    return GetOrdersResponseModel.fromJson(response.data);
+  }
+}

@@ -16,6 +16,15 @@ abstract class AuthRepo{
     required String phoneCode,
     required String phone,
   });
+  Future<void> sendOtp({
+    required String phone,
+    required void Function(String verificationId) onCodeSent,
+  });
+
+  Future<void> verifyOtp({
+    required String verificationId,
+    required String code,
+  });
   Future<CitiesResponseEntity> getCities();
 
 }
