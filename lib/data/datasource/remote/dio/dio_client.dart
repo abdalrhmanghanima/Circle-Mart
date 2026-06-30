@@ -7,7 +7,6 @@ import 'package:dio/dio.dart';
 import 'package:easy_localization/easy_localization.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../../core/utils/preferences.dart';
 import '../../../../injection.dart';
 import '../../../../main.dart';
 import 'logging_interceptor.dart';
@@ -133,7 +132,7 @@ class DioClient {
         Map<String, dynamic>? queryParameters,
       }) async {
     try {
-      Preferences preferences = Preferences();
+      // Preferences preferences = Preferences();
      /* var model = preferences.getUserData();
       if(model!=null){
         dio.options.headers ={

@@ -6,7 +6,7 @@ class ResponsiveService {
   // static const Size _designSize = Size(360, 716);
   static const Size _designSize = Size(375, 812);
   static const bool _splitScreenMode = false;
-  static final MediaQueryData _mediaQueryData = MediaQueryData.fromWindow(WidgetsBinding.instance!.window);
+  static final MediaQueryData _mediaQueryData = MediaQueryData.fromWindow(WidgetsBinding.instance.window);
 
   static Size _switchableDesignSize() {return _mediaQueryData.orientation == Orientation.portrait ? _designSize : const Size(716, 360);}
 

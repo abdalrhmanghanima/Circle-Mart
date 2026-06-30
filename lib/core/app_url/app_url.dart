@@ -11,5 +11,6 @@ class AppUrls{
   static const String latestProducts = "user/home/latestProducts";
   static const String storeOrder = "user/orders";
   static const String getOrder = "user/orders";
-
+  static const String getFavourites = "user/profile/myFavorites";
+  static const String toggleFavourites = "user/home/add-remove-favorites";
 }

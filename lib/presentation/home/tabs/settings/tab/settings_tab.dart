@@ -8,6 +8,7 @@ import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/core/utils/app_images.dart';
 import 'package:circle_mart_app/presentation/components/custom_asset_image/custom_asset_image.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
+import 'package:circle_mart_app/presentation/favourites/screens/favourites_screen.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/screens/about_us_screen.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/screens/contact_screen.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/screens/edit_profile_screen.dart';
@@ -134,21 +135,26 @@ class _SettingsTabState extends State<SettingsTab> {
                               ),
                             ],
                           ),
-                          Column(
-                            children: [
-                              CustomSvgIcon(
-                                assetName: AppIcons.favourite,
-                                width: 48.w,
-                                height: 48.w,
-                              ),
-                              SizedBox(height: 12.h),
-                              Text(
-                                AppTranslate.favourites.tr(),
-                                style: AppTextStyles()
-                                    .normalText()
-                                    .textColorBold(AppColors.black),
-                              ),
-                            ],
+                          InkWell(
+                            onTap: () {
+                              NavigatorHandler.push(FavouritesScreen());
+                            },
+                            child: Column(
+                              children: [
+                                CustomSvgIcon(
+                                  assetName: AppIcons.favourite,
+                                  width: 48.w,
+                                  height: 48.w,
+                                ),
+                                SizedBox(height: 12.h),
+                                Text(
+                                  AppTranslate.favourites.tr(),
+                                  style: AppTextStyles()
+                                      .normalText()
+                                      .textColorBold(AppColors.black),
+                                ),
+                              ],
+                            ),
                           ),
                           Column(
                             children: [

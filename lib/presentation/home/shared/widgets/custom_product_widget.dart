@@ -6,18 +6,25 @@ import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/domain/home/products/entity/product_entity.dart';
 import 'package:circle_mart_app/presentation/components/custom_network_image/custom_network_image.dart';
+import 'package:circle_mart_app/presentation/favourites/provider/favourites_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:circle_mart_app/presentation/product_details/screen/product_details_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class CustomProductCard extends StatelessWidget {
+class CustomProductCard extends ConsumerWidget {
   final ProductEntity product;
 
   const CustomProductCard({super.key, required this.product});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isFavourite = ref.watch(
+      favouritesProvider.select(
+            (state) => state.value?.any((e) => e.id == product.id) ?? false,
+      ),
+    );
     return InkWell(
       onTap: () {
         NavigatorHandler.push(ProductDetailsScreen(product: product));
@@ -59,10 +66,12 @@ class CustomProductCard extends StatelessWidget {
                     ),
                     child: IconButton(
                       onPressed: () {
-                        //add to favourite
+                        ref.read(favouritesProvider.notifier).toggle(product);
                       },
                       icon: CustomSvgIcon(
-                        assetName: AppIcons.favouriteGray,
+                        assetName: isFavourite
+                            ? AppIcons.favouriteRed
+                            : AppIcons.favouriteGray,
                         width: 18.w,
                         height: 16.h,
                       ),
@@ -72,25 +81,25 @@ class CustomProductCard extends StatelessWidget {
                 product.isOffer == false
                     ? SizedBox.shrink()
                     : PositionedDirectional(
-                        end: 8.w,
-                        top: 15.h,
-                        child: Container(
-                          width: 33.w,
-                          height: 19.h,
-                          decoration: BoxDecoration(
-                            color: AppColors.red,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          child: Center(
-                            child: Text(
-                              "${product.offerValue.toInt()} %",
-                              style: AppTextStyles()
-                                  .normalText(fontSize: 10.sp)
-                                  .textColorBold(AppColors.white),
-                            ),
-                          ),
-                        ),
+                  end: 8.w,
+                  top: 15.h,
+                  child: Container(
+                    width: 33.w,
+                    height: 19.h,
+                    decoration: BoxDecoration(
+                      color: AppColors.red,
+                      borderRadius: BorderRadius.circular(5),
+                    ),
+                    child: Center(
+                      child: Text(
+                        "${product.offerValue.toInt()} %",
+                        style: AppTextStyles()
+                            .normalText(fontSize: 10.sp)
+                            .textColorBold(AppColors.white),
                       ),
+                    ),
+                  ),
+                ),
               ],
             ),
             SizedBox(height: 8.h),
@@ -133,14 +142,15 @@ class CustomProductCard extends StatelessWidget {
                           SizedBox(width: 6.w),
                           Flexible(
                             child: Text(
-                              "${product.oldPrice.toInt()} ${AppTranslate.egp.tr()}",
+                              "${product.oldPrice.toInt()} ${AppTranslate.egp
+                                  .tr()}",
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles()
                                   .normalText(
-                                    fontSize: 12,
-                                    decoration: TextDecoration.lineThrough,
-                                  )
+                                fontSize: 12,
+                                decoration: TextDecoration.lineThrough,
+                              )
                                   .textColorNormal(AppColors.gray),
                             ),
                           ),

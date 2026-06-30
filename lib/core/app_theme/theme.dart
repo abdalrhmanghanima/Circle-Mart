@@ -21,10 +21,10 @@ class AppTheme {
         focusColor: Colors.transparent,
         scaffoldBackgroundColor: AppColors.white,
         canvasColor: AppColors.white,
-        dialogBackgroundColor: AppColors.white,
         textSelectionTheme:  const TextSelectionThemeData(cursorColor: AppColors.primary,selectionHandleColor: AppColors.primary,selectionColor: AppColors.primary),
         cardTheme: const CardThemeData(surfaceTintColor: Colors.transparent),
         bottomSheetTheme:  BottomSheetThemeData(backgroundColor:Colors.white,surfaceTintColor: Colors.transparent,shape: RoundedRectangleBorder(borderRadius: BorderRadius.only(topLeft: Radius.circular(24.r),topRight: Radius.circular(24.r)))),
+      dialogTheme: DialogThemeData(backgroundColor: AppColors.white),
 
 
     );
