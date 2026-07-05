@@ -19,6 +19,8 @@ class RegisterUseCase {
       phoneCode: phoneCode,
       phone: phone,
       cityId: cityId,
+      invitationCode: invitationCode,
+      imagePath: imagePath
     );
   }
 }

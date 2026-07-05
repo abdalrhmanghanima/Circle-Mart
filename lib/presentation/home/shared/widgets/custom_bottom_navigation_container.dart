@@ -62,34 +62,36 @@ class CustomBottomNavigationContainer extends StatelessWidget {
             SizedBox(width: 16.w),
 
             SizedBox(
-              width: 120.w,
               height: 45.h,
               child: InkWell(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(12.r),
                 onTap: onTap,
                 child: Container(
                   decoration: BoxDecoration(
                     color: AppColors.red,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(12.r),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (assetName != null) ...[
-                        CustomSvgIcon(
-                          assetName: assetName!,
-                          width: 20.w,
-                          height: 20.w,
+                  child: Padding(
+                    padding: EdgeInsets.only(left: 8.w,right: 8.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (assetName != null) ...[
+                          CustomSvgIcon(
+                            assetName: assetName!,
+                            width: 20.w,
+                            height: 20.w,
+                          ),
+                          SizedBox(width: 8.w),
+                        ],
+                        Text(
+                          text,
+                          style: AppTextStyles()
+                              .normalText(fontSize: 14.sp)
+                              .textColorNormal(AppColors.white),
                         ),
-                        SizedBox(width: 8.w),
                       ],
-                      Text(
-                        text,
-                        style: AppTextStyles()
-                            .normalText(fontSize: 14.sp)
-                            .textColorNormal(AppColors.white),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),

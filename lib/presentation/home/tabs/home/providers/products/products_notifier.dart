@@ -9,23 +9,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../../../domain/home/products/entity/product_entity.dart';
 
 class ProductsNotifier extends AsyncNotifier<List<ProductEntity>> {
+  List<ProductEntity> _allProducts = [];
   @override
-  Future<List<ProductEntity>> build() {
-    return ref.read(getProductsUseCaseProvider).call();
+  Future<List<ProductEntity>> build() async {
+    final products = await ref.read(getProductsUseCaseProvider).call();
+    _allProducts = products;
+    return products;
+  }
+
+  void search(String query) {
+    if (query.isEmpty) {
+      state = AsyncData(_allProducts);
+      return;
+    }
+    final filteredProducts = _allProducts.where((product) {
+      return product.title.toLowerCase().contains(query.toLowerCase());
+    }).toList();
+    state = AsyncData(filteredProducts);
   }
 }
-final productsRemoteDataProvider = Provider<ProductRemoteDataSource>((ref){
+
+final productsRemoteDataProvider = Provider<ProductRemoteDataSource>((ref) {
   return ProductRemoteDataSourceImpl(ref.read(dioProvider));
 });
-final productRepositoryProvider =
-Provider<ProductRepo>((ref) {
-  return ProductRepoImpl(
-    ref.read(productsRemoteDataProvider),
-  );
+final productRepositoryProvider = Provider<ProductRepo>((ref) {
+  return ProductRepoImpl(ref.read(productsRemoteDataProvider));
 });
-final getProductsUseCaseProvider =
-Provider<GetProductsUseCase>((ref) {
-  return GetProductsUseCase(
-    ref.read(productRepositoryProvider),
-  );
+final getProductsUseCaseProvider = Provider<GetProductsUseCase>((ref) {
+  return GetProductsUseCase(ref.read(productRepositoryProvider));
 });

@@ -11,6 +11,11 @@ class AppUrls{
   static const String latestProducts = "user/home/latestProducts";
   static const String storeOrder = "user/orders";
   static const String getOrder = "user/orders";
+  static const String cancelOrder = "user/orders";
   static const String getFavourites = "user/profile/myFavorites";
   static const String toggleFavourites = "user/home/add-remove-favorites";
+  static const String contactUs = "contact-us";
+  static const String updateProfile = "user/profile/updateProfile";
+  static const String logout = "user/profile/logout";
+  static const String deleteAccount = "user/profile/deleteAccount";
 }

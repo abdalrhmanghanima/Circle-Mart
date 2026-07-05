@@ -13,7 +13,9 @@ class LoginModel extends LoginEntity {
     final data = json['data'];
 
     return LoginModel(
-      user: data != null ? UserModel.fromJson(data['user']).toEntity() : null,
+      user: data != null
+          ? UserModel.fromJson(data['user'])
+          : null,
       token: data != null ? data['auth']['token'] : null,
       message: json['message'] ?? '',
       code: json['code'],

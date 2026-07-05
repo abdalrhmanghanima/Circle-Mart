@@ -65,4 +65,5 @@ class AppIcons{
   static const String code = "assets/icons/code.svg";
   static const String editOrder = "assets/icons/edit_order.svg";
   static const String cancelBlack = "assets/icons/cancel_black.svg";
+  static const String phoneRed = "assets/icons/phone_red.svg";
 }

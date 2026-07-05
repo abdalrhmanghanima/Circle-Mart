@@ -82,5 +82,12 @@
   "orderSentSuccessfully": "تم إرسال الطلب بنجاح",
   "order_details": "تفاصيل الطلب",
   "cancel": "الغاء",
-  "edit": "تعديل"
+  "edit": "تعديل",
+  "sent_successfully": "تم الارسال بنجاح",
+  "deleteAccountConfirmation": "هل أنت متأكد أنك تريد\nحذف هذا الحساب؟",
+  "logoutConfirmation": "هل أنت متأكد أنك تريد\nتسجيل الخروج؟",
+  "current": "الحالية",
+  "previous": "السابقة",
+  "details": "التفاصيل",
+  "completedOrder": "طلب منتهي"
 }

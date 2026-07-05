@@ -2,31 +2,39 @@ import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:circle_mart_app/core/app_theme/text_styles.dart';
 import 'package:circle_mart_app/core/dimens/dimens.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
+import 'package:circle_mart_app/core/helpers/pref_helper.dart';
 import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
-import 'package:circle_mart_app/core/utils/app_images.dart';
-import 'package:circle_mart_app/presentation/components/custom_asset_image/custom_asset_image.dart';
+import 'package:circle_mart_app/presentation/auth/login/screens/login_screen.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:circle_mart_app/presentation/favourites/screens/favourites_screen.dart';
+import 'package:circle_mart_app/presentation/home/tabs/settings/provider/delete_account/delete_account_provider.dart';
+import 'package:circle_mart_app/presentation/home/tabs/settings/provider/logout/logout_provider.dart';
+import 'package:circle_mart_app/presentation/home/tabs/settings/provider/pick_image/image_picker_provider.dart';
+import 'package:circle_mart_app/presentation/home/tabs/settings/provider/user/user_provider.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/screens/about_us_screen.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/screens/contact_screen.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/screens/edit_profile_screen.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/widgets/custom_row.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/widgets/language_bottom_sheet.dart';
+import 'package:circle_mart_app/presentation/home/tabs/settings/widgets/logout_dialog.dart';
+import 'package:circle_mart_app/presentation/orders/screen/orders_screen.dart';
+import 'package:circle_mart_app/presentation/home/tabs/settings/widgets/delete_user_dialog.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../components/custom_app_bar/custom_app_bar.dart';
 
-class SettingsTab extends StatefulWidget {
+class SettingsTab extends ConsumerStatefulWidget {
   const SettingsTab({super.key});
 
   @override
-  State<SettingsTab> createState() => _SettingsTabState();
+  ConsumerState<SettingsTab> createState() => _SettingsTabState();
 }
 
-class _SettingsTabState extends State<SettingsTab> {
+class _SettingsTabState extends ConsumerState<SettingsTab> {
   final TextEditingController languageController = TextEditingController();
   @override
   void dispose() {
@@ -36,7 +44,18 @@ class _SettingsTabState extends State<SettingsTab> {
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(deleteAccountProvider, (previous, next) {
+      next.whenOrNull(
+        data: (_) async {
+          await PrefHelper.clearUserData();
+          NavigatorHandler.pushAndRemoveUntil(const LogInScreen());
+        },
+      );
+    });
     final isArabic = context.locale.languageCode == "ar";
+    final user = ref.watch(userProvider);
+    final image = ref.watch(imagePickerProvider);
+    final logoutState = ref.watch(logoutProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
@@ -63,12 +82,10 @@ class _SettingsTabState extends State<SettingsTab> {
                   clipBehavior: Clip.none,
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(18),
-                      child: CustomAssetImage(
-                        assetName: AppImages.user,
-                        width: 96.w,
-                        height: 96.w,
-                      ),
+                      borderRadius: BorderRadius.circular(18.r),
+                      child: image != null
+                          ? Image.file(image, width: 96.w, height: 96.w)
+                          : Center(child: const Icon(Icons.person, size: 60)),
                     ),
                     PositionedDirectional(
                       end: -14,
@@ -77,14 +94,19 @@ class _SettingsTabState extends State<SettingsTab> {
                         height: 36.w,
                         width: 36.w,
                         decoration: const BoxDecoration(
-                          color: Colors.white,
+                          color: AppColors.white,
                           shape: BoxShape.circle,
                         ),
                         child: Center(
-                          child: CustomSvgIcon(
-                            assetName: AppIcons.edit,
-                            width: 36.w,
-                            height: 36.w,
+                          child: InkWell(
+                            onTap: () {
+                              NavigatorHandler.push(EditProfileScreen());
+                            },
+                            child: CustomSvgIcon(
+                              assetName: AppIcons.edit,
+                              width: 36.w,
+                              height: 36.w,
+                            ),
                           ),
                         ),
                       ),
@@ -94,7 +116,7 @@ class _SettingsTabState extends State<SettingsTab> {
               ),
               SizedBox(height: 6.h),
               Text(
-                'عبدالرحمن غنيمه',
+                user != null ? "${user.firstName} ${user.lastName}" : "",
                 style: AppTextStyles()
                     .normalText(fontSize: 18.sp)
                     .textColorBold(AppColors.black),
@@ -119,21 +141,26 @@ class _SettingsTabState extends State<SettingsTab> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            children: [
-                              CustomSvgIcon(
-                                assetName: AppIcons.box,
-                                width: 48.w,
-                                height: 48.w,
-                              ),
-                              SizedBox(height: 12.h),
-                              Text(
-                                AppTranslate.myOrders.tr(),
-                                style: AppTextStyles()
-                                    .normalText()
-                                    .textColorBold(AppColors.black),
-                              ),
-                            ],
+                          InkWell(
+                            onTap: () {
+                              NavigatorHandler.push(OrdersScreen());
+                            },
+                            child: Column(
+                              children: [
+                                CustomSvgIcon(
+                                  assetName: AppIcons.box,
+                                  width: 48.w,
+                                  height: 48.w,
+                                ),
+                                SizedBox(height: 12.h),
+                                Text(
+                                  AppTranslate.myOrders.tr(),
+                                  style: AppTextStyles()
+                                      .normalText()
+                                      .textColorBold(AppColors.black),
+                                ),
+                              ],
+                            ),
                           ),
                           InkWell(
                             onTap: () {
@@ -259,7 +286,17 @@ class _SettingsTabState extends State<SettingsTab> {
                                 : AppIcons.arrowChevronRight,
                           ),
                           CustomRow(
-                            onTap: () {},
+                            onTap: () async {
+                              final confirm = await DeleteUserDialog.show(
+                                context,
+                              );
+                              if (confirm == true) {
+                                await ref
+                                    .read(deleteAccountProvider.notifier)
+                                    .deleteAccount();
+                                print(ref.read(deleteAccountProvider));
+                              }
+                            },
                             name: AppTranslate.deleteAccount.tr(),
                             prefixIcon: AppIcons.deleteUser,
                           ),
@@ -274,7 +311,26 @@ class _SettingsTabState extends State<SettingsTab> {
                 width: 167.w,
                 height: 48.h,
                 child: OutlinedButton(
-                  onPressed: () {},
+                  onPressed: logoutState.isLoading
+                      ? null
+                      : () async {
+                          final confirm = await LogoutUserDialog.show(context);
+                          if (confirm != true) return;
+
+                          final success = await ref
+                              .read(logoutProvider.notifier)
+                              .logout();
+
+                          print("Success = $success");
+
+                          if (!mounted) return;
+
+                          if (success) {
+                            ref.read(userProvider.notifier).refresh();
+
+                            NavigatorHandler.pushAndRemoveUntil(LogInScreen());
+                          }
+                        },
                   style: OutlinedButton.styleFrom(
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -285,23 +341,32 @@ class _SettingsTabState extends State<SettingsTab> {
                       vertical: 0.w,
                     ),
                   ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SvgPicture.asset(
-                        AppIcons.power,
-                        width: 22.w,
-                        height: 24.h,
-                      ),
-                      SizedBox(width: 13.w),
-                      Text(
-                        AppTranslate.logout.tr(),
-                        style: AppTextStyles().normalText().textColorNormal(
-                          AppColors.darkGray,
+                  child: logoutState.isLoading
+                      ? SizedBox(
+                          width: 22.w,
+                          height: 22.w,
+                          child: const CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.darkGray,
+                          ),
+                        )
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SvgPicture.asset(
+                              AppIcons.power,
+                              width: 22.w,
+                              height: 24.h,
+                            ),
+                            SizedBox(width: 13.w),
+                            Text(
+                              AppTranslate.logout.tr(),
+                              style: AppTextStyles()
+                                  .normalText()
+                                  .textColorNormal(AppColors.darkGray),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  ),
                 ),
               ),
             ],

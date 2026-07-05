@@ -1,28 +1,17 @@
 import 'package:circle_mart_app/data/auth/model/city_model.dart';
 import 'package:circle_mart_app/domain/auth/entity/user_entity.dart';
-class UserModel {
-  final int id;
-  final String firstName;
-  final String lastName;
-  final String phoneCode;
-  final String phone;
-  final String? image;
-  final int points;
-  final String? invitationCode;
-  final int cityId;
-  final CityModel city;
-
-  UserModel({
-    required this.id,
-    required this.firstName,
-    required this.lastName,
-    required this.phoneCode,
-    required this.phone,
-    this.image,
-    required this.points,
-    this.invitationCode,
-    required this.cityId,
-    required this.city,
+class UserModel extends UserEntity {
+  const UserModel({
+    required super.id,
+    required super.firstName,
+    required super.lastName,
+    required super.phoneCode,
+    required super.phone,
+    super.image,
+    required super.points,
+    super.invitationCode,
+    required super.cityId,
+    required super.city,
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
@@ -51,21 +40,7 @@ class UserModel {
       'points': points,
       'invitation_code': invitationCode,
       'city_id': cityId,
-      'city': city.toJson(),
+      'city': (city as CityModel).toJson(),
     };
-  }
-  UserEntity toEntity() {
-    return UserEntity(
-      id: id,
-      firstName: firstName,
-      lastName: lastName,
-      phoneCode: phoneCode,
-      phone: phone,
-      image: image,
-      points: points,
-      invitationCode: invitationCode,
-      cityId: cityId,
-      city: city,
-    );
   }
 }

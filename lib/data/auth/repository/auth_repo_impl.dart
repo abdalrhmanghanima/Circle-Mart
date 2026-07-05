@@ -1,7 +1,9 @@
 import 'package:circle_mart_app/core/constants/pref_keys.dart';
 import 'package:circle_mart_app/core/helpers/pref_helper.dart';
 import 'package:circle_mart_app/data/auth/data_source/auth_remote_data_source.dart';
+import 'package:circle_mart_app/data/auth/model/user_model.dart';
 import 'package:circle_mart_app/domain/auth/entity/city_response_entity.dart';
+import 'package:circle_mart_app/domain/auth/entity/log_out_entity.dart';
 import 'package:circle_mart_app/domain/auth/entity/login_entity.dart';
 import 'package:circle_mart_app/domain/auth/entity/register_entity.dart';
 import 'package:circle_mart_app/domain/auth/repository/auth_repo.dart';
@@ -33,7 +35,7 @@ class AuthRepoImpl implements AuthRepo {
       model.auth.token,
     );
 
-    return model.toEntity();
+    return model;
   }
   @override
   Future<LoginEntity> login({required String phoneCode, required String phone}) async{
@@ -59,5 +61,40 @@ class AuthRepoImpl implements AuthRepo {
   Future<CitiesResponseEntity> getCities() async{
     final model= await dataSource.getCities();
     return model;
+  }
+  @override
+  Future<RegisterEntity> updateProfile({
+    required String firstName,
+    required String lastName,
+    String? imagePath,
+  }) async {
+    final model = await dataSource.updateProfile(
+      firstName: firstName,
+      lastName: lastName,
+      imagePath: imagePath,
+    );
+
+    await PrefHelper.setString(
+      PrefHelper.tokenKey,
+      model.auth.token,
+    );
+
+    await PrefHelper.saveUser(
+      model.user as UserModel,
+    );
+
+    return model;
+  }
+  @override
+  Future<LogoutEntity> logout({
+    required String firebaseToken,
+  }) {
+    return dataSource.logout(
+      firebaseToken: firebaseToken,
+    );
+  }
+  @override
+  Future<void> deleteAccount() {
+    return dataSource.deleteAccount();
   }
 }

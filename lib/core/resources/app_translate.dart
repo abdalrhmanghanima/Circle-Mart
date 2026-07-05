@@ -83,4 +83,11 @@ class AppTranslate {
   static const orderDetails = "order_details";
   static const cancel = "cancel";
   static const edit = "edit";
+  static const sentSuccessfully = "sent_successfully";
+  static const deleteAccountConfirmation = "deleteAccountConfirmation";
+  static const logoutConfirmation = "logoutConfirmation";
+  static const current = "current";
+  static const previous = "previous";
+  static const details = "details";
+  static const completedOrder = "completedOrder";
 }

@@ -1,6 +1,7 @@
 import 'package:circle_mart_app/core/app_url/app_url.dart';
 import 'package:circle_mart_app/data/datasource/remote/dio/dio_client.dart';
 import 'package:circle_mart_app/data/orders/data_source/orders_remote_data_source.dart';
+import 'package:circle_mart_app/data/orders/models/cancel_order/cancel_order_response_model.dart';
 import 'package:circle_mart_app/data/orders/models/create_order_model.dart';
 import 'package:circle_mart_app/data/orders/models/get_orders/get_order_response_model.dart';
 import 'package:circle_mart_app/data/orders/models/order_response_model.dart';
@@ -27,5 +28,15 @@ class OrderRemoteDataSourceImpl implements OrderRemoteDataSource {
     },
     );
     return GetOrdersResponseModel.fromJson(response.data);
+  }
+  @override
+  Future<CancelOrderResponseModel> cancelOrder({
+    required int orderId,
+  }) async {
+    final response = await dioClient.delete(
+      "${AppUrls.cancelOrder}/$orderId",
+    );
+
+    return CancelOrderResponseModel.fromJson(response.data);
   }
 }

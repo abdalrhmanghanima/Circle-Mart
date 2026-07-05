@@ -1,6 +1,8 @@
 import 'package:circle_mart_app/core/app_url/app_url.dart';
+import 'package:circle_mart_app/core/helpers/pref_helper.dart';
 import 'package:circle_mart_app/data/auth/data_source/auth_remote_data_source.dart';
 import 'package:circle_mart_app/data/auth/model/city_response_model.dart';
+import 'package:circle_mart_app/data/auth/model/log_out_model.dart';
 import 'package:circle_mart_app/data/auth/model/login_model.dart';
 import 'package:circle_mart_app/data/auth/model/register_model.dart';
 import 'package:circle_mart_app/data/datasource/remote/dio/dio_client.dart';
@@ -21,6 +23,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     String? invitationCode,
     String? imagePath,
   })async {
+    print("Remote image = $imagePath");
     final formData = FormData.fromMap({
       'first_name': firstName,
       'last_name': lastName,
@@ -28,11 +31,18 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       'phone': phone,
       'city_id': cityId,
       'invitation_code': invitationCode,
-      if (imagePath != null) 'image': await MultipartFile.fromFile(imagePath),
+      if (imagePath != null)
+        'image': await MultipartFile.fromFile(
+          imagePath,
+          filename: imagePath.split('/').last,
+        ),
     });
+    print(formData.fields);
+    print(formData.files);
+
 
     final response = await dioClient.post(AppUrls.signUp, formData: formData);
-
+    print(response.data['data']['user']['image']);
     return RegisterModel.fromJson(response.data);
   }
 
@@ -42,12 +52,9 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     required String phone,
   }) async {
     try {
-      final formattedPhone =
-      phone.startsWith('0') ? phone.substring(1) : phone;
-
       final formData = FormData.fromMap({
         'phone_code': phoneCode,
-        'phone': formattedPhone,
+        'phone': phone,
       });
 
       final response = await dioClient.post(
@@ -89,7 +96,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       smsCode: code,
     );
 
+
+    final userCredential =
     await FirebaseAuth.instance.signInWithCredential(credential);
+
+    final firebaseToken =
+    await userCredential.user!.getIdToken();
+
+    await PrefHelper.setString(
+      PrefHelper.firebaseTokenKey,
+      firebaseToken!,
+    );
+
+    print(firebaseToken);
   }
   @override
   Future<CitiesResponseModel> getCities() async{
@@ -100,6 +119,56 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
     }catch (e){
       throw Exception(e.toString());
+    }
+  }
+  @override
+  Future<RegisterModel> updateProfile({
+    required String firstName,
+    required String lastName,
+    String? imagePath,
+  }) async {
+    final formData = FormData.fromMap({
+      'first_name': firstName,
+      'last_name': lastName,
+      if (imagePath != null)
+        'image': await MultipartFile.fromFile(
+          imagePath,
+          filename: imagePath.split('/').last,
+        ),
+    });
+
+    final response = await dioClient.post(
+      AppUrls.updateProfile,
+      formData: formData,
+    );
+
+    return RegisterModel.fromJson(response.data);
+  }
+  @override
+  Future<LogoutModel> logout({
+    required String firebaseToken,
+  }) async {
+    final formData = FormData.fromMap({
+      'token': firebaseToken,
+    });
+
+    final response = await dioClient.post(
+      AppUrls.logout,
+      formData: formData,
+    );
+
+    return LogoutModel.fromJson(response.data);
+  }
+  @override
+  Future<void> deleteAccount() async {
+    try {
+      await dioClient.post(
+        AppUrls.deleteAccount,
+      );
+    } on DioException catch (e) {
+      throw Exception(
+        e.response?.data['message'] ?? 'Delete account failed',
+      );
     }
   }
 }

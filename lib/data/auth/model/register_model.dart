@@ -1,18 +1,12 @@
 import 'package:circle_mart_app/data/auth/model/auth_model.dart';
 import 'package:circle_mart_app/data/auth/model/user_model.dart';
 import 'package:circle_mart_app/domain/auth/entity/register_entity.dart';
-
-class RegisterModel {
-  final UserModel user;
-  final AuthModel auth;
-  final String message;
-  final int code;
-
+class RegisterModel extends RegisterEntity {
   RegisterModel({
-    required this.user,
-    required this.auth,
-    required this.message,
-    required this.code,
+    required super.user,
+    required super.auth,
+    required super.message,
+    required super.code,
   });
 
   factory RegisterModel.fromJson(Map<String, dynamic> json) {
@@ -27,19 +21,11 @@ class RegisterModel {
   Map<String, dynamic> toJson() {
     return {
       'data': {
-        'user': user.toJson(),
-        'auth': auth.toJson(),
+        'user': (user as UserModel).toJson(),
+        'auth': (auth as AuthModel).toJson(),
       },
       'message': message,
       'code': code,
     };
-  }
-  RegisterEntity toEntity() {
-    return RegisterEntity(
-      user: user.toEntity(),
-      auth: auth.toEntity(),
-      message: message,
-      code: code,
-    );
   }
 }

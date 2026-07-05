@@ -13,11 +13,26 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class OrdersScreen extends ConsumerWidget {
+class OrdersScreen extends ConsumerStatefulWidget {
   const OrdersScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  OrdersScreenState createState() => OrdersScreenState();
+}
+
+class OrdersScreenState extends ConsumerState<OrdersScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    Future.microtask(() {
+      ref.read(orderStateIndexProvider.notifier).state = 0;
+      ref.read(getOrdersProvider.notifier).getOrders(type: "new");
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == "ar";
     final selectedIndex = ref.watch(orderStateIndexProvider);
     return Scaffold(
@@ -38,7 +53,7 @@ class OrdersScreen extends ConsumerWidget {
               children: [
                 Expanded(
                   child: CustomOrderContainer(
-                    title: "الحالية",
+                    title: AppTranslate.current.tr(),
                     backgroundColor: selectedIndex == 0
                         ? AppColors.red
                         : AppColors.grayLight,
@@ -56,7 +71,7 @@ class OrdersScreen extends ConsumerWidget {
                 SizedBox(width: 10.w),
                 Expanded(
                   child: CustomOrderContainer(
-                    title: "السابقة",
+                    title: AppTranslate.previous.tr(),
                     backgroundColor: selectedIndex == 1
                         ? AppColors.red
                         : AppColors.grayLight,

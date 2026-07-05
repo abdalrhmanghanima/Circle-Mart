@@ -9,6 +9,7 @@ import 'package:circle_mart_app/presentation/cart/provider/cart_provider.dart';
 import 'package:circle_mart_app/presentation/cart/screen/cart_screen.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:circle_mart_app/presentation/home/notifications/screens/notifications_screen.dart';
+import 'package:circle_mart_app/presentation/home/tabs/settings/provider/user/user_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,7 @@ class HomeAppBarWidget extends ConsumerWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final user = ref.watch(userProvider);
     final cartState = ref.watch(cartProvider);
     return AppBar(
       automaticallyImplyLeading: false,
@@ -26,10 +28,12 @@ class HomeAppBarWidget extends ConsumerWidget implements PreferredSizeWidget {
       scrolledUnderElevation: 0,
       title: Row(
         children: [
-          SvgPicture.asset(
-            AppIcons.redLogo,
-            width: 32.w,
-            height: 22.h,
+          Expanded(
+            child: SvgPicture.asset(
+              AppIcons.redLogo,
+              width: 32.w,
+              height: 22.h,
+            ),
           ),
           SizedBox(width: 8.w),
           Column(
@@ -44,7 +48,8 @@ class HomeAppBarWidget extends ConsumerWidget implements PreferredSizeWidget {
               ),
               SizedBox(height: 2.h,),
               Text(
-                "عبدالرحمن غنيمه",
+                user!=null?
+                "${user.firstName} ${user.lastName}" :"",
                 style: AppTextStyles()
                     .normalText(fontSize: 16.sp)
                     .textColorBold(AppColors.black),

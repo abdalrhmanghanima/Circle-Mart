@@ -9,6 +9,7 @@ import 'package:circle_mart_app/domain/orders/entities/order_entity.dart';
 import 'package:circle_mart_app/presentation/components/custom_app_bar/custom_app_bar.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:circle_mart_app/presentation/location/widgets/custom_dotted_border.dart';
+import 'package:circle_mart_app/presentation/orders/provider/cancel_order/cancel_order_provider.dart';
 import 'package:circle_mart_app/presentation/orders/widgets/custom_receipt_row.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -43,15 +44,13 @@ class OrderDetailsScreen extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: InkWell(
-                        onTap: () {
-                          //edit order
-                        },
+                        onTap: () {},
                         child: Container(
                           height: 48.h,
                           decoration: BoxDecoration(
                             color: AppColors.white,
                             borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: AppColors.black, width: 1.w),
+                            border: Border.all(color: AppColors.red, width: 1.w),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -76,15 +75,16 @@ class OrderDetailsScreen extends ConsumerWidget {
                     SizedBox(width: 8.w),
                     Expanded(
                       child: InkWell(
-                        onTap: () {
-                          //cancel order
+                        onTap: () async{
+                          await ref.read(cancelOrderProvider.notifier).cancelOrder(orderId: order.id);
+                          await NavigatorHandler.pop();
                         },
                         child: Container(
                           height: 48.h,
                           decoration: BoxDecoration(
                             color: AppColors.white,
                             borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: AppColors.red, width: 1.w),
+                            border: Border.all(color: AppColors.black, width: 1.w),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,

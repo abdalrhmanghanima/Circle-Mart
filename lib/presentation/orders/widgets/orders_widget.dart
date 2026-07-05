@@ -4,10 +4,12 @@ import 'package:circle_mart_app/core/custom_loading.dart';
 import 'package:circle_mart_app/core/dimens/dimens.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/core/navigator/navigator.dart';
+import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
 import 'package:circle_mart_app/presentation/orders/provider/get_order/get_order_provider.dart';
 import 'package:circle_mart_app/presentation/orders/screen/order_details_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,8 +28,9 @@ class OrdersWidget extends ConsumerWidget {
           itemBuilder: (context, index) {
             final order = orders[index];
             return InkWell(
-              onTap: () {
-                NavigatorHandler.push(OrderDetailsScreen(order: order));
+              onTap: () async{
+                await NavigatorHandler.push(OrderDetailsScreen(order: order));
+                ref.invalidate(getOrdersProvider);
               },
               child: Container(
                 width: Dimens.width,
@@ -55,7 +58,7 @@ class OrdersWidget extends ConsumerWidget {
                                 .textColorBold(AppColors.red),
                           ),
                           Text(
-                            "التفاصيل",
+                            AppTranslate.details.tr(),
                             style: AppTextStyles()
                                 .normalText(fontSize: 14.sp)
                                 .textColorNormal(AppColors.red),
@@ -112,9 +115,11 @@ class OrdersWidget extends ConsumerWidget {
                             ),
                           ),
                           SizedBox(width: 8.w),
-                          Text(
-                            order.address,
-                            style: AppTextStyles().normalText(),
+                          Expanded(
+                            child: Text(
+                              order.address,
+                              style: AppTextStyles().normalText(),
+                            ),
                           ),
                         ],
                       ),
@@ -130,7 +135,7 @@ class OrdersWidget extends ConsumerWidget {
                           ),
                           child: Center(
                             child: Text(
-                              "طلب منتهي",
+                              AppTranslate.completedOrder.tr(),
                               style: AppTextStyles().normalText().textColorNormal(
                                 AppColors.red,
                               ),

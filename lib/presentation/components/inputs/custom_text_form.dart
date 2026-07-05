@@ -15,8 +15,10 @@ class CustomTextFormField extends StatelessWidget {
   final Color? bgColor;
   final double? borderRaduis;
   final ValueChanged<String>? onChange;
+  final FocusNode? focusNode;
+  final void Function()? onTap;
 
-  const CustomTextFormField({super.key,required this.controller,this.hint,this.prefix,this.suffix,this.textInputType ,this.readOnly = false,this.bgColor, this.onChange, this.borderRaduis});
+  const CustomTextFormField({super.key,required this.controller,this.hint,this.prefix,this.suffix,this.textInputType ,this.readOnly = false,this.bgColor, this.onChange, this.borderRaduis, this.focusNode, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +28,8 @@ class CustomTextFormField extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(color: bgColor??AppColors.inputBg,borderRadius: BorderRadius.circular(borderRaduis??16.r)),
       child: TextFormField(
+        focusNode: focusNode,
+        onTap: onTap,
         readOnly:readOnly ,
         controller: controller,
         textAlignVertical: TextAlignVertical.center,
@@ -43,7 +47,7 @@ class CustomTextFormField extends StatelessWidget {
           prefixIconConstraints:  BoxConstraints(maxHeight: 21.h,maxWidth:96.w,minWidth: 9.w),
           counterText: '',
           contentPadding: EdgeInsets.symmetric(
-            vertical: 18.h,
+            vertical: 14.h,
           ),
 
         ),

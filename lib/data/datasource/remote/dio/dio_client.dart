@@ -40,7 +40,7 @@ class DioClient {
       final token = PrefHelper.getString(PrefKeys.token);
 
       if (token != null && token.isNotEmpty) {
-        dio.options.headers['Authorization'] = 'Bearer $token';
+        dio.options.headers['Authorization'] = token;
       } else {
         dio.options.headers.remove('Authorization');
       }
@@ -82,17 +82,16 @@ class DioClient {
         CancelToken? cancelToken,
       }) async {
     try {
-      /*Preferences preferences = Preferences();
-    var model = preferences.getUserData();
-    if (model != null) {
-      dio.options.headers['Authorization'] = model.auth;
-    }*/
       final token = PrefHelper.getString(PrefKeys.token);
 
       if (token != null && token.isNotEmpty) {
-        dio.options.headers['Authorization'] = 'Bearer $token';
+        dio.options.headers['Authorization'] = token;
+      } else {
+        dio.options.headers.remove('Authorization');
       }
-
+      if (formData != null) {
+        dio.options.headers.remove('Content-Type');
+      }
       final response = await dio.post(
         uri,
         data: formData ?? data ?? queryParameters,

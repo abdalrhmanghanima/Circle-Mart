@@ -10,6 +10,7 @@ import 'package:circle_mart_app/presentation/auth/sign_up/provider/select_city/c
 import 'package:circle_mart_app/presentation/auth/sign_up/widgets/city_bottom_sheet.dart';
 import 'package:circle_mart_app/presentation/auth/sign_up/widgets/custom_name_form_field.dart';
 import 'package:circle_mart_app/presentation/home/screens/home_screen.dart';
+import 'package:circle_mart_app/presentation/home/tabs/settings/provider/pick_image/image_picker_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -50,6 +51,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     final isInvited = ref.watch(isInvitedProvider);
     final registerState = ref.watch(registerProvider);
     final selectedCity = ref.watch(selectedCityProvider);
+    final image = ref.watch(imagePickerProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
@@ -84,17 +86,24 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     child: Stack(
                       children: [
                         Center(
-                          child: SvgPicture.asset(
-                            AppIcons.logoGray,
-                            width: 50,
-                            height: 50,
+                          child: image != null
+                              ? Image.file(
+                            image,
+                            width: 124.w,
+                            height: 124.w,
+                            fit: BoxFit.cover,
+                          )
+                              :const Icon(
+                            Icons.person,
                           ),
                         ),
                         PositionedDirectional(
                           bottom: 3.5,
                           start: 5,
                           child: InkWell(
-                            onTap: () {},
+                            onTap: () {
+                              ref.read(imagePickerProvider.notifier).pickImage();
+                            },
                             child: SvgPicture.asset(
                               AppIcons.addRed,
                               height: 22.w,
@@ -258,16 +267,28 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               :
           CustomButton(
             title: AppTranslate.confirm.tr(),
-            onTap: () {
-              if (formKey.currentState!.validate()) {
-                ref.read(registerProvider.notifier).register(
-                    firstName: fNameController.text,
-                    lastName: lNameController.text,
-                    phoneCode: widget.phoneCode,
-                    phone: widget.phone,
-                    cityId: selectedCity!.id
+            onTap: ()async {
+              final image = ref.read(imagePickerProvider);
+
+              print("Image = ${image?.path}");
+              final success = await ref
+                  .read(registerProvider.notifier)
+                  .register(
+                firstName: fNameController.text,
+                lastName: lNameController.text,
+                phoneCode: widget.phoneCode,
+                phone: widget.phone,
+                cityId: selectedCity!.id,
+                invitationCode: codeController.text,
+                imagePath: image?.path,
+              );
+
+              if (!mounted) return;
+
+              if (success) {
+                NavigatorHandler.pushAndRemoveUntil(
+                  const HomeScreen(),
                 );
-                NavigatorHandler.push(HomeScreen());
               }
             },
             bg: AppColors.red,

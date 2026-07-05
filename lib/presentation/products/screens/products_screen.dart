@@ -12,6 +12,7 @@ import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_ic
 import 'package:circle_mart_app/presentation/home/shared/widgets/custom_product_widget.dart';
 import 'package:circle_mart_app/presentation/home/tabs/categories/provider/get_category_provider.dart';
 import 'package:circle_mart_app/presentation/home/tabs/categories/provider/select_category/select_category_provider.dart';
+import 'package:circle_mart_app/presentation/home/tabs/home/providers/products/products_notifier.dart';
 import 'package:circle_mart_app/presentation/home/tabs/home/providers/products/products_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +30,23 @@ class ProductsScreen extends ConsumerStatefulWidget {
 
 class ProductsScreenState extends ConsumerState<ProductsScreen> {
   final TextEditingController searchController = TextEditingController();
+  final searchFocusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      searchFocusNode.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    searchFocusNode.dispose();
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == "ar";
@@ -68,7 +86,10 @@ class ProductsScreenState extends ConsumerState<ProductsScreen> {
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
                 child: CustomTextFormField(
-                  onChange: (value) {},
+                  onChange: (value) {
+                    ref.read(productsProvider.notifier).search(value);
+                  },
+                  focusNode: searchFocusNode,
                   controller: searchController,
                   bgColor: AppColors.grayLight,
                   prefix: Padding(

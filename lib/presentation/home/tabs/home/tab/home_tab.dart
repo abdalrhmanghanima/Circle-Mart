@@ -102,7 +102,9 @@ class HomeTabState extends ConsumerState<HomeTab> {
                     Expanded(
                       flex: 4,
                       child: CustomTextFormField(
+                        onTap: () => NavigatorHandler.push(ProductsScreen()),
                         onChange: (value) {},
+                        readOnly: true,
                         controller: searchController,
                         bgColor: AppColors.grayLight,
                         prefix: Padding(
@@ -213,7 +215,9 @@ class HomeTabState extends ConsumerState<HomeTab> {
               ),
               CustomHomeRow(
                 text: AppTranslate.latestProducts.tr(),
-                onTap: () {},
+                onTap: () {
+                  NavigatorHandler.push(ProductsScreen());
+                },
               ),
 
               latestProductsState.when(

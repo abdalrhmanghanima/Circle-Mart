@@ -118,7 +118,7 @@ class CityBottomSheetState extends ConsumerState<CityBottomSheet> {
               CustomButton(
                 title: AppTranslate.confirm.tr(),
                 bg: AppColors.red,
-                  onTap: () {
+                  onTap: ()async{
                     if (selectedCity != null) {
                       Navigator.pop(context, selectedCity);
                     }

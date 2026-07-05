@@ -31,14 +31,19 @@ class OtpNotifier extends AsyncNotifier<void> {
       throw Exception('Verification ID is null');
     }
 
-    state = const AsyncLoading();
+    try {
+      state = const AsyncLoading();
 
-    state = await AsyncValue.guard(() async {
       await ref.read(verifyOtpUseCaseProvider).call(
         verificationId: verificationId!,
         code: code,
       );
-    });
+
+      state = const AsyncData(null);
+    } catch (e, stack) {
+      state = AsyncError(e, stack);
+      rethrow;
+    }
   }
 }
 final sendOtpUseCaseProvider = Provider<SendOtpUseCase>((ref) {

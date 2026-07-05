@@ -82,6 +82,12 @@
   "orderSentSuccessfully": "Order sent successfully",
   "order_details": "Order Details",
   "cancel": "Cancel",
-  "edit": "Edit"
-
+  "edit": "Edit",
+  "sent_successfully": "Sent Successfully",
+  "deleteAccountConfirmation": "Are You Sure You Want To\nDelete This User?",
+  "logoutConfirmation": "Are You Sure You Want To\nLogout?",
+  "current": "Current",
+  "previous": "Previous",
+  "details": "Details",
+  "completedOrder": "Completed Order"
 }
