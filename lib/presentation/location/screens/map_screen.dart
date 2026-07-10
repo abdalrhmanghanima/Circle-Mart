@@ -99,8 +99,8 @@ class DeliveryAddressScreenState extends ConsumerState<MapScreen> {
                 },
               ),
               Positioned(
-                bottom: 30.h,
-                  right: 13.w,
+                bottom: 40.h,
+                  left: 15.w,
                   child: InkWell(
                     onTap: () {
                       Navigator.pop(

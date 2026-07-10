@@ -237,7 +237,7 @@ class HomeTabState extends ConsumerState<HomeTab> {
                         crossAxisCount: 2,
                         crossAxisSpacing: 8.w,
                         mainAxisSpacing: 12.h,
-                        childAspectRatio: 0.87.h,
+                        childAspectRatio: 0.87,
                       ),
                       itemBuilder: (context, index) {
                         final product = data[index];

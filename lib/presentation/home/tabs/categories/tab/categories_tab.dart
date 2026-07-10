@@ -129,7 +129,7 @@ class CategoriesTabState extends ConsumerState<CategoriesTab> {
             )
                 : Expanded(
               flex: 3,
-              child: Center(child: Text("there is no subCategories")),
+              child: Center(child: Text(AppTranslate.thereIsNoSubCategories.tr())),
             ),
           ],
         );

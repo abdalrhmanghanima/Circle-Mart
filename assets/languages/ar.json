@@ -89,5 +89,7 @@
   "current": "الحالية",
   "previous": "السابقة",
   "details": "التفاصيل",
-  "completedOrder": "طلب منتهي"
+  "completedOrder": "طلب منتهي",
+  "there_is_no_sub_categories": "لا توجد أقسام فرعية.",
+  "There_is_no_products_in_wishList": "لا توجد منتجات مفضلة"
 }

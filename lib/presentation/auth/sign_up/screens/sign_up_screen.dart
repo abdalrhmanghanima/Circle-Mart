@@ -83,35 +83,38 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: AppColors.grayLight),
                     ),
-                    child: Stack(
-                      children: [
-                        Center(
-                          child: image != null
-                              ? Image.file(
-                            image,
-                            width: 124.w,
-                            height: 124.w,
-                            fit: BoxFit.cover,
-                          )
-                              :const Icon(
-                            Icons.person,
+                    child: InkWell(
+                      onTap: () {
+                        ref
+                            .read(imagePickerProvider.notifier)
+                            .pickImage();
+                      },
+                      child: Stack(
+                        children: [
+                          Center(
+                            child: image != null
+                                ? ClipRRect(
+                                    borderRadius: BorderRadius.circular(16.r),
+                                    child: Image.file(
+                                      image,
+                                      width: 124.w,
+                                      height: 124.w,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  )
+                                : const Icon(Icons.person),
                           ),
-                        ),
-                        PositionedDirectional(
-                          bottom: 3.5,
-                          start: 5,
-                          child: InkWell(
-                            onTap: () {
-                              ref.read(imagePickerProvider.notifier).pickImage();
-                            },
+                          PositionedDirectional(
+                            bottom: 3.5,
+                            start: 5,
                             child: SvgPicture.asset(
                               AppIcons.addRed,
                               height: 22.w,
                               width: 22.w,
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                   SizedBox(height: 32.h),
@@ -126,15 +129,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                           horizontal: 8,
                           vertical: 20,
                           validator: (value) {
-                            if (value == null || value
-                                .trim()
-                                .isEmpty) {
+                            if (value == null || value.trim().isEmpty) {
                               return AppTranslate.firstNameRequired.tr();
                             }
 
-                            if (value
-                                .trim()
-                                .length < 2) {
+                            if (value.trim().length < 2) {
                               return AppTranslate.invalidFirstName.tr();
                             }
 
@@ -152,15 +151,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                           horizontal: 8,
                           vertical: 20,
                           validator: (value) {
-                            if (value == null || value
-                                .trim()
-                                .isEmpty) {
+                            if (value == null || value.trim().isEmpty) {
                               return AppTranslate.lastNameRequired.tr();
                             }
 
-                            if (value
-                                .trim()
-                                .length < 2) {
+                            if (value.trim().length < 2) {
                               return AppTranslate.invalidLastName.tr();
                             }
 
@@ -219,12 +214,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                           ),
                           child: isInvited
                               ? Padding(
-                            padding: const EdgeInsets.all(5),
-                            child: SvgPicture.asset(
-                              AppIcons.checkWhite,
-                              fit: BoxFit.fitWidth,
-                            ),
-                          )
+                                  padding: const EdgeInsets.all(5),
+                                  child: SvgPicture.asset(
+                                    AppIcons.checkWhite,
+                                    fit: BoxFit.fitWidth,
+                                  ),
+                                )
                               : null,
                         ),
                       ),
@@ -235,22 +230,21 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                       ),
                     ],
                   ),
-                  SizedBox(height: 12.h,),
-                  isInvited ?
-                  CustomTextFormField(
-                    controller: codeController,
-                    hintText: AppTranslate.enterCode.tr(),
-                    textAlign: TextAlign.start,
-                    hintColor: AppColors.gray,
-                    validator: (value) {
-                      if (isInvited && (value == null || value
-                          .trim()
-                          .isEmpty)) {
-                        return AppTranslate.enterInvitationCode;
-                      }
-                      return null;
-                    },
-                  )
+                  SizedBox(height: 12.h),
+                  isInvited
+                      ? CustomTextFormField(
+                          controller: codeController,
+                          hintText: AppTranslate.enterCode.tr(),
+                          textAlign: TextAlign.start,
+                          hintColor: AppColors.gray,
+                          validator: (value) {
+                            if (isInvited &&
+                                (value == null || value.trim().isEmpty)) {
+                              return AppTranslate.enterInvitationCode;
+                            }
+                            return null;
+                          },
+                        )
                       : SizedBox.shrink(),
                 ],
               ),
@@ -261,38 +255,34 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child:
-          registerState.isLoading?
-              CircularProgressIndicator()
-              :
-          CustomButton(
-            title: AppTranslate.confirm.tr(),
-            onTap: ()async {
-              final image = ref.read(imagePickerProvider);
+          child: CustomButton(
+            isLoading: registerState.isLoading,
+                  title: AppTranslate.confirm.tr(),
+                  onTap: () async {
+                    if (!formKey.currentState!.validate()) return;
+                    final image = ref.read(imagePickerProvider);
 
-              print("Image = ${image?.path}");
-              final success = await ref
-                  .read(registerProvider.notifier)
-                  .register(
-                firstName: fNameController.text,
-                lastName: lNameController.text,
-                phoneCode: widget.phoneCode,
-                phone: widget.phone,
-                cityId: selectedCity!.id,
-                invitationCode: codeController.text,
-                imagePath: image?.path,
-              );
+                    print("Image = ${image?.path}");
+                    final success = await ref
+                        .read(registerProvider.notifier)
+                        .register(
+                          firstName: fNameController.text,
+                          lastName: lNameController.text,
+                          phoneCode: widget.phoneCode,
+                          phone: widget.phone,
+                          cityId: selectedCity!.id,
+                          invitationCode: codeController.text,
+                          imagePath: image?.path,
+                        );
 
-              if (!mounted) return;
+                    if (!mounted) return;
 
-              if (success) {
-                NavigatorHandler.pushAndRemoveUntil(
-                  const HomeScreen(),
-                );
-              }
-            },
-            bg: AppColors.red,
-          ),
+                    if (success) {
+                      NavigatorHandler.pushAndRemoveUntil(const HomeScreen());
+                    }
+                  },
+                  bg: AppColors.red,
+                ),
         ),
       ),
     );

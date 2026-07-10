@@ -8,6 +8,7 @@ import 'package:circle_mart_app/core/utils/app_icons.dart';
 import 'package:circle_mart_app/presentation/cart/provider/cart_provider.dart';
 import 'package:circle_mart_app/presentation/cart/screen/cart_screen.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
+import 'package:circle_mart_app/presentation/components/custom_text/custom_text.dart';
 import 'package:circle_mart_app/presentation/home/notifications/screens/notifications_screen.dart';
 import 'package:circle_mart_app/presentation/home/tabs/settings/provider/user/user_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -28,28 +29,21 @@ class HomeAppBarWidget extends ConsumerWidget implements PreferredSizeWidget {
       scrolledUnderElevation: 0,
       title: Row(
         children: [
-          Expanded(
-            child: SvgPicture.asset(
+          SvgPicture.asset(
               AppIcons.redLogo,
               width: 32.w,
               height: 22.h,
             ),
-          ),
           SizedBox(width: 8.w),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(
-                AppTranslate.welcomeMessage.tr(),
-                style: AppTextStyles()
-                    .normalText(fontSize: 12.sp)
-                    .textColorNormal(AppColors.gray),
-              ),
+              CustomText(title: AppTranslate.welcomeMessage.tr()),
               SizedBox(height: 2.h,),
               Text(
                 user!=null?
-                "${user.firstName} ${user.lastName}" :"",
+                "${user.firstName} ${user.lastName}" :"no user",
                 style: AppTextStyles()
                     .normalText(fontSize: 16.sp)
                     .textColorBold(AppColors.black),

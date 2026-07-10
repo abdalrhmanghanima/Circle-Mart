@@ -12,7 +12,6 @@ import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_ic
 import 'package:circle_mart_app/presentation/home/shared/widgets/custom_product_widget.dart';
 import 'package:circle_mart_app/presentation/home/tabs/categories/provider/get_category_provider.dart';
 import 'package:circle_mart_app/presentation/home/tabs/categories/provider/select_category/select_category_provider.dart';
-import 'package:circle_mart_app/presentation/home/tabs/home/providers/products/products_notifier.dart';
 import 'package:circle_mart_app/presentation/home/tabs/home/providers/products/products_provider.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -254,7 +253,7 @@ class ProductsScreenState extends ConsumerState<ProductsScreen> {
                       crossAxisCount: 2,
                       crossAxisSpacing: 8.w,
                       mainAxisSpacing: 12.h,
-                      childAspectRatio: 0.87.h,
+                      childAspectRatio: 0.87,
                     ),
                     itemBuilder: (context, index) {
                       final product = filteredProducts[index];

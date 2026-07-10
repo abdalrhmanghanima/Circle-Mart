@@ -90,4 +90,6 @@ class AppTranslate {
   static const previous = "previous";
   static const details = "details";
   static const completedOrder = "completedOrder";
+  static const thereIsNoSubCategories = "there_is_no_sub_categories";
+  static const thereIsNoProductsInWishList = "There_is_no_products_in_wishList";
 }

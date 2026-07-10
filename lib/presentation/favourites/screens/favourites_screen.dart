@@ -30,7 +30,7 @@ class FavouritesScreen extends ConsumerWidget {
       body: favouritesState.when(
         data: (data) {
           if (data.isEmpty) {
-            return Center(child: Text("There is no products in WishList"));
+            return Center(child: Text(AppTranslate.thereIsNoProductsInWishList.tr()));
           }
           return SingleChildScrollView(
             child: Padding(

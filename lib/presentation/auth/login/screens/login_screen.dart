@@ -31,11 +31,11 @@ class _LogInScreenState extends ConsumerState<LogInScreen> {
   @override
   Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == "ar";
+    final otpState = ref.watch(otpNotifierProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
         showToolBar: true,
-        iconPath: isArabic ? AppIcons.arrowRight : AppIcons.arrowLeft,
       ),
       body: Padding(
         padding: const EdgeInsetsDirectional.only(start: 16, end: 16),
@@ -129,6 +129,7 @@ class _LogInScreenState extends ConsumerState<LogInScreen> {
             ),
                 SizedBox(height: 24.h),
                 CustomButton(
+                  isLoading: otpState.isLoading,
                   onTap: () async {
                     if (!formKey.currentState!.validate()) return;
 

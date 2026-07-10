@@ -8,6 +8,8 @@ import 'package:circle_mart_app/presentation/home/tabs/settings/tab/settings_tab
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../core/notification_service/notification_service.dart';
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -22,6 +24,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     MapScreen(),
     SettingsTab(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    NotificationService.getFirebaseToken();
+  }
 
   @override
   Widget build(BuildContext context) {

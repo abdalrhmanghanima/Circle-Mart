@@ -73,7 +73,7 @@ class ReceiptScreenState extends ConsumerState<ReceiptScreen> {
     final totalOrder = totalProductsPrice + deliveryFee;
     final selectedLocation = ref.watch(selectedLocationProvider);
     final paymentMethod = ref.watch(selectPaymentProvider);
-
+    final orderState = ref.watch(storeOrderProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
@@ -244,6 +244,7 @@ class ReceiptScreenState extends ConsumerState<ReceiptScreen> {
         child: Padding(
           padding: EdgeInsets.all(16.r),
           child: CustomButton(
+            isLoading: orderState.isLoading,
             title: AppTranslate.sendOrder.tr(),
             onTap: () async{
               if (selectedLocation == null) return;

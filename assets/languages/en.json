@@ -89,5 +89,8 @@
   "current": "Current",
   "previous": "Previous",
   "details": "Details",
-  "completedOrder": "Completed Order"
+  "completedOrder": "Completed",
+  "there_is_no_sub_categories": "There are no subcategories.",
+  "There_is_no_products_in_wishList": "There is no products in WishList"
+
 }

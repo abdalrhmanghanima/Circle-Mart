@@ -1,5 +1,6 @@
 import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:circle_mart_app/core/app_theme/text_styles.dart';
+import 'package:circle_mart_app/core/custom_loading.dart';
 import 'package:circle_mart_app/core/dimens/dimens.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/core/navigator/navigator.dart';
@@ -23,6 +24,7 @@ class OrderDetailsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isArabic = context.locale.languageCode == "ar";
     final double deliveryFee = 20;
+    final cancelState = ref.watch(cancelOrderProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
@@ -50,7 +52,10 @@ class OrderDetailsScreen extends ConsumerWidget {
                           decoration: BoxDecoration(
                             color: AppColors.white,
                             borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: AppColors.red, width: 1.w),
+                            border: Border.all(
+                              color: AppColors.red,
+                              width: 1.w,
+                            ),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -75,8 +80,10 @@ class OrderDetailsScreen extends ConsumerWidget {
                     SizedBox(width: 8.w),
                     Expanded(
                       child: InkWell(
-                        onTap: () async{
-                          await ref.read(cancelOrderProvider.notifier).cancelOrder(orderId: order.id);
+                        onTap: () async {
+                          await ref
+                              .read(cancelOrderProvider.notifier)
+                              .cancelOrder(orderId: order.id);
                           await NavigatorHandler.pop();
                         },
                         child: Container(
@@ -84,21 +91,30 @@ class OrderDetailsScreen extends ConsumerWidget {
                           decoration: BoxDecoration(
                             color: AppColors.white,
                             borderRadius: BorderRadius.circular(16.r),
-                            border: Border.all(color: AppColors.black, width: 1.w),
+                            border: Border.all(
+                              color: AppColors.black,
+                              width: 1.w,
+                            ),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              CustomSvgIcon(
-                                assetName: AppIcons.cancelBlack,
-                                width: 20.w,
-                                height: 20.w,
-                              ),
-                              SizedBox(width: 8.w),
-                              Text(
-                                AppTranslate.cancel.tr(),
-                                style: AppTextStyles().normalText(fontSize: 12.sp),
-                              ),
+                              if (cancelState.isLoading) ...[
+                                CustomLoading(),
+                              ] else ...[
+                                CustomSvgIcon(
+                                  assetName: AppIcons.cancelBlack,
+                                  width: 20.w,
+                                  height: 20.w,
+                                ),
+                                SizedBox(width: 8.w),
+                                Text(
+                                  AppTranslate.cancel.tr(),
+                                  style: AppTextStyles().normalText(
+                                    fontSize: 12.sp,
+                                  ),
+                                ),
+                              ],
                             ],
                           ),
                         ),
@@ -128,7 +144,12 @@ class OrderDetailsScreen extends ConsumerWidget {
                             height: 20.w,
                           ),
                           SizedBox(width: 12.w),
-                          Text("${order.id}#",style: AppTextStyles().normalText(fontSize: 18.sp).textColorBold(AppColors.red),),
+                          Text(
+                            "${order.id}#",
+                            style: AppTextStyles()
+                                .normalText(fontSize: 18.sp)
+                                .textColorBold(AppColors.red),
+                          ),
                         ],
                       ),
                       SizedBox(height: 20.h),

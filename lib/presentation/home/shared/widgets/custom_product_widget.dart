@@ -22,7 +22,7 @@ class CustomProductCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isFavourite = ref.watch(
       favouritesProvider.select(
-            (state) => state.value?.any((e) => e.id == product.id) ?? false,
+        (state) => state.value?.any((e) => e.id == product.id) ?? false,
       ),
     );
     return InkWell(
@@ -81,25 +81,25 @@ class CustomProductCard extends ConsumerWidget {
                 product.isOffer == false
                     ? SizedBox.shrink()
                     : PositionedDirectional(
-                  end: 8.w,
-                  top: 15.h,
-                  child: Container(
-                    width: 33.w,
-                    height: 19.h,
-                    decoration: BoxDecoration(
-                      color: AppColors.red,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    child: Center(
-                      child: Text(
-                        "${product.offerValue.toInt()} %",
-                        style: AppTextStyles()
-                            .normalText(fontSize: 10.sp)
-                            .textColorBold(AppColors.white),
+                        end: 8.w,
+                        top: 15.h,
+                        child: Container(
+                          width: 33.w,
+                          height: 19.h,
+                          decoration: BoxDecoration(
+                            color: AppColors.red,
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          child: Center(
+                            child: Text(
+                              "${product.offerValue.toInt()} %",
+                              style: AppTextStyles()
+                                  .normalText(fontSize: 10.sp)
+                                  .textColorBold(AppColors.white),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
               ],
             ),
             SizedBox(height: 8.h),
@@ -120,74 +120,74 @@ class CustomProductCard extends ConsumerWidget {
               ),
             ),
             SizedBox(height: 6.h),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8.w),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            "${product.price.toInt()} ${AppTranslate.egp.tr()}",
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTextStyles()
-                                .normalText(fontSize: 16)
-                                .textColorBold(AppColors.black),
-                          ),
-                        ),
-
-                        if (product.isOffer) ...[
-                          SizedBox(width: 6.w),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8.w),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Row(
+                        children: [
                           Flexible(
                             child: Text(
-                              "${product.oldPrice.toInt()} ${AppTranslate.egp
-                                  .tr()}",
+                              "${product.price.toInt()} ${AppTranslate.egp.tr()}",
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTextStyles()
-                                  .normalText(
-                                fontSize: 12,
-                                decoration: TextDecoration.lineThrough,
-                              )
-                                  .textColorNormal(AppColors.gray),
+                                  .normalText(fontSize: 16)
+                                  .textColorBold(AppColors.black),
                             ),
                           ),
+
+                          if (product.isOffer) ...[
+                            SizedBox(width: 6.w),
+                            Flexible(
+                              child: Text(
+                                "${product.oldPrice.toInt()} ${AppTranslate.egp.tr()}",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppTextStyles()
+                                    .normalText(
+                                      fontSize: 12,
+                                      decoration: TextDecoration.lineThrough,
+                                    )
+                                    .textColorNormal(AppColors.gray),
+                              ),
+                            ),
+                          ],
                         ],
-                      ],
-                    ),
-                  ),
-
-                  SizedBox(width: 8.w),
-
-                  SizedBox(
-                    width: 32.w,
-                    height: 32.w,
-                    child: DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: AppColors.red,
-                        borderRadius: BorderRadius.circular(100),
                       ),
-                      child: IconButton(
-                        padding: EdgeInsets.zero,
-                        onPressed: () {
-                          NavigatorHandler.push(
-                            ProductDetailsScreen(product: product),
-                          );
-                        },
-                        icon: CustomSvgIcon(
-                          assetName: AppIcons.addToCart,
-                          width: 12.w,
-                          height: 12.w,
+                    ),
+
+                    SizedBox(width: 8.w),
+
+                    SizedBox(
+                      width: 32.w,
+                      height: 32.w,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: AppColors.red,
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                        child: IconButton(
+                          padding: EdgeInsets.zero,
+                          onPressed: () {
+                            NavigatorHandler.push(
+                              ProductDetailsScreen(product: product),
+                            );
+                          },
+                          icon: CustomSvgIcon(
+                            assetName: AppIcons.addToCart,
+                            width: 12.w,
+                            height: 12.w,
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-            SizedBox(height: 8.h),
           ],
         ),
       ),

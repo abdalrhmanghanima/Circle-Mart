@@ -2,7 +2,6 @@ import 'package:circle_mart_app/core/helpers/pref_helper.dart';
 import 'package:circle_mart_app/domain/cart/entity/cart_product_entity.dart';
 import 'package:circle_mart_app/firebase_options.dart';
 import 'package:circle_mart_app/injection.dart';
-import 'package:circle_mart_app/presentation/auth/login/screens/login_screen.dart';
 import 'package:circle_mart_app/presentation/home/screens/home_screen.dart';
 import 'package:circle_mart_app/presentation/splash_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -11,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/adapters.dart';
 import 'core/constants/constants.dart';
+import 'core/notification_service/notification_service.dart';
 import 'data/cart/model/cart_model.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -21,6 +21,7 @@ void main() async{
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+  await NotificationService().init();
   Hive.registerAdapter(CartProductEntityAdapter());
   Hive.registerAdapter(CartModelAdapter());
 
@@ -55,7 +56,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: SplashScreen(),
+      home: HomeScreen(),
     );
   }
 }

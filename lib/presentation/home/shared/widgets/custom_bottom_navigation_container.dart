@@ -1,5 +1,6 @@
 import 'package:circle_mart_app/core/app_theme/app_colors.dart';
 import 'package:circle_mart_app/core/app_theme/text_styles.dart';
+import 'package:circle_mart_app/core/custom_loading.dart';
 import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/presentation/components/custom_svg/custom_svg_icon.dart';
@@ -11,7 +12,8 @@ class CustomBottomNavigationContainer extends StatelessWidget {
   final String text;
   final String? assetName;
   final String totalPrice;
-  const CustomBottomNavigationContainer({super.key, required this.onTap, required this.text, this.assetName, required this.totalPrice});
+  final bool isLoading;
+  const CustomBottomNavigationContainer({super.key, required this.onTap, required this.text, this.assetName, required this.totalPrice, this.isLoading = false});
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +86,7 @@ class CustomBottomNavigationContainer extends StatelessWidget {
                           ),
                           SizedBox(width: 8.w),
                         ],
+                        isLoading? CustomLoading():
                         Text(
                           text,
                           style: AppTextStyles()

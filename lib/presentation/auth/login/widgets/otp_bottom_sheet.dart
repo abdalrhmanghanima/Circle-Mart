@@ -5,7 +5,6 @@ import 'package:circle_mart_app/core/extensions/num_extensions.dart';
 import 'package:circle_mart_app/core/navigator/navigator.dart';
 import 'package:circle_mart_app/core/resources/app_translate.dart';
 import 'package:circle_mart_app/core/utils/app_images.dart';
-import 'package:circle_mart_app/main.dart';
 import 'package:circle_mart_app/presentation/auth/login/provider/login_provider.dart';
 import 'package:circle_mart_app/presentation/auth/login/provider/otp_timer_provider/otp_timer_provider.dart';
 import 'package:circle_mart_app/presentation/auth/sign_up/screens/sign_up_screen.dart';
@@ -18,10 +17,7 @@ import '../../../components/custom_button/custom_button.dart';
 import '../../../home/screens/home_screen.dart';
 import '../../otp/otp_provider.dart';
 
-Future<void> showOtpBottomSheet(
-    BuildContext context, {
-      required String phone,
-    }) {
+Future<void> showOtpBottomSheet(BuildContext context, {required String phone}) {
   return showModalBottomSheet(
     context: context,
     isScrollControlled: true,
@@ -40,10 +36,7 @@ String formatTime(int seconds) {
 class OtpBottomSheet extends ConsumerStatefulWidget {
   final String phone;
 
-  const OtpBottomSheet({
-    super.key,
-    required this.phone,
-  });
+  const OtpBottomSheet({super.key, required this.phone});
 
   @override
   ConsumerState<OtpBottomSheet> createState() => _OtpBottomSheetState();
@@ -61,7 +54,9 @@ class _OtpBottomSheetState extends ConsumerState<OtpBottomSheet> {
   @override
   Widget build(BuildContext context) {
     final seconds = ref.watch(otpTimerProvider);
-
+    final otpState = ref.watch(otpNotifierProvider);
+    final loginState = ref.watch(loginProvider);
+    final isLoading = otpState.isLoading || loginState.isLoading;
     return Padding(
       padding: EdgeInsets.only(
         bottom: MediaQuery.of(context).viewInsets.bottom,
@@ -179,10 +174,7 @@ class _OtpBottomSheetState extends ConsumerState<OtpBottomSheet> {
                         alignment: AlignmentDirectional.centerStart,
                         child: Text(
                           otpError!,
-                          style: TextStyle(
-                            color: Colors.red,
-                            fontSize: 14.sp,
-                          ),
+                          style: TextStyle(color: Colors.red, fontSize: 14.sp),
                         ),
                       ),
                     ],
@@ -239,46 +231,45 @@ class _OtpBottomSheetState extends ConsumerState<OtpBottomSheet> {
                     CustomButton(
                       title: AppTranslate.confirm.tr(),
                       bg: AppColors.red,
-                      onTap: () async {
-                        if (otpController.text.length != 6) return;
+                      isLoading: isLoading,
+                      onTap:() async {
+                              if (otpController.text.length != 6) return;
 
-                        try {
-                          final code = otpController.text.trim();
+                              try {
+                                final code = otpController.text.trim();
 
-                          await ref.read(otpNotifierProvider.notifier).verifyOtp(
-                            code: code,
-                          );
+                                await ref
+                                    .read(otpNotifierProvider.notifier)
+                                    .verifyOtp(code: code);
 
-                          if (!mounted) return;
+                                if (!mounted) return;
 
-                          final success = await ref.read(loginProvider.notifier).login(
-                            phone: widget.phone,
-                          );
+                                final success = await ref
+                                    .read(loginProvider.notifier)
+                                    .login(phone: widget.phone);
 
-                          if (!mounted) return;
+                                if (!mounted) return;
 
-                          NavigatorHandler.pop();
+                                NavigatorHandler.pop();
 
-                          if (success) {
-                            NavigatorHandler.pushAndRemoveUntil(
-                              const HomeScreen(),
-                            );
-                          } else {
-                            NavigatorHandler.push(
-                              SignUpScreen(
-                                widget.phone,
-                                '+20',
-                              ),
-                            );
-                          }
-                        } catch (e) {
-                          if (!mounted) return;
+                                if (success) {
+                                  NavigatorHandler.pushAndRemoveUntil(
+                                    const HomeScreen(),
+                                  );
+                                } else {
+                                  NavigatorHandler.push(
+                                    SignUpScreen(widget.phone, '+20'),
+                                  );
+                                }
+                              } catch (e) {
+                                if (!mounted) return;
 
-                          setState(() {
-                            otpError = "The verification code is incorrect.";
-                          });
-                        }
-                      },
+                                setState(() {
+                                  otpError =
+                                      "The verification code is incorrect.";
+                                });
+                              }
+                            },
                     ),
 
                     SizedBox(height: 36.h),

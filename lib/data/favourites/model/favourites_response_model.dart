@@ -9,9 +9,10 @@ class FavouriteResponseModel extends FavouriteResponseEntity {
 
   factory FavouriteResponseModel.fromJson(Map<String, dynamic> json) {
     return FavouriteResponseModel(
-      data: (json['data'] as List)
-          .map((e) => ProductModel.fromJson(e))
-          .toList(),
+      data: (json['data'] as List<dynamic>?)
+          ?.map((e) => ProductModel.fromJson(e))
+          .toList() ??
+          [],
       message: json['message'] ?? '',
       code: json['code'] ?? 0,
     );

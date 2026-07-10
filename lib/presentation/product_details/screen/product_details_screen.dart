@@ -26,6 +26,7 @@ class ProductDetailsScreen extends ConsumerStatefulWidget {
 }
 
 class ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
+  bool isLoading = false;
   @override
   void initState() {
     super.initState();
@@ -39,13 +40,9 @@ class ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == "ar";
-
     final quantity = ref.watch(productQuantityProvider(widget.product.id));
     final totalPrice = widget.product.price * quantity;
-    // final items = product.description!
-    //     .split('\r\n')
-    //     .where((e) => e.trim().isNotEmpty)
-    //     .toList();
+    final cartState = ref.watch(cartProvider);
     return Scaffold(
       backgroundColor: AppColors.primary,
       appBar: CustomAppBar(
@@ -98,30 +95,6 @@ class ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                 ],
               ),
               SizedBox(height: 12.h),
-              // Column(
-              //   crossAxisAlignment: CrossAxisAlignment.start,
-              //   children: List.generate(
-              //     items.length,
-              //         (index) => Padding(
-              //       padding: EdgeInsets.only(bottom: 12.h),
-              //       child: Row(
-              //         crossAxisAlignment: CrossAxisAlignment.start,
-              //         children: [
-              //           Text(
-              //             '${index + 1}. ',
-              //             style: AppTextStyles().normalText(),
-              //           ),
-              //           Expanded(
-              //             child: Text(
-              //               items[index],
-              //               style: AppTextStyles().normalText(),
-              //             ),
-              //           ),
-              //         ],
-              //       ),
-              //     ),
-              //   ),
-              // ),
               Text(
                 widget.product.details,
                 textAlign: TextAlign.start,
@@ -172,7 +145,7 @@ class ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
                               ),
                               SizedBox(width: 4.w),
                               Text(
-                                AppTranslate.egp,
+                                AppTranslate.egp.tr(),
                                 style: AppTextStyles()
                                     .normalText(fontSize: 12)
                                     .textColorNormal(AppColors.red),
@@ -258,6 +231,7 @@ class ProductDetailsScreenState extends ConsumerState<ProductDetailsScreen> {
         ),
       ),
       bottomNavigationBar: CustomBottomNavigationContainer(
+        isLoading: cartState.isLoading,
         onTap: () async {
           final quantity = ref.read(productQuantityProvider(widget.product.id));
 

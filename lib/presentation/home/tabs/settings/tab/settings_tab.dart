@@ -369,6 +369,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                         ),
                 ),
               ),
+              SizedBox(height: 10.h),
             ],
           ),
         ),
