@@ -92,7 +92,7 @@ Users can browse products, explore categories, search items, manage favorites an
 
 | Google Maps | Payment | Receipt |
 |-------------|----------|----------|
-| <img src="assets/screenshots/map.jpg" width="180"> | <img src="assets/screenshots/payment_delivery.jpg" width="180"> | <img src="assets/screenshots/receipt.jpg" width="180"> |
+| <img src="assets/screenshots/map.jpg" width="180"> | <img src="assets/screenshots/payment_delivery.jpg" width="180"> | <img src="assets/screenshots/reciept.jpg" width="180"> |
 
 ---
 
